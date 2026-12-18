@@ -115,15 +115,19 @@ def build():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(d["name"])} | Portfolio &amp; Resume</title>
+<title>{e(d["displayName"])} | Portfolio &amp; Resume</title>
 <meta name="description" content="{e(d["name"])}, {e(d["role"])}. Portfolio, projects, resume and CV.">
-<meta property="og:title" content="{e(d["name"])} | Portfolio &amp; Resume">
+<meta property="og:title" content="{e(d["displayName"])} | Portfolio &amp; Resume">
 <meta property="og:description" content="{e(d["role"])}. Projects in AI, data and full-stack web development.">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#04060f">
 <link rel="stylesheet" href="style.css">
 <script>(function(){{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}})();</script>
 </head>
 <body>
+<div class="scene" id="scene" aria-hidden="true">
+  <canvas data-layer="sky"></canvas><canvas data-layer="back"></canvas><canvas data-layer="far"></canvas><canvas data-layer="mid"></canvas><canvas data-layer="near"></canvas><canvas data-layer="front"></canvas>
+  <div class="scene-veil"></div>
+</div>
 <div class="progress" aria-hidden="true"></div>
 <header class="nav">
   <div class="wrap nav-inner">
@@ -140,11 +144,9 @@ def build():
 
 <main id="top">
   <section class="hero">
-    <div class="glow" aria-hidden="true"></div>
-    <div class="grid-bg" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <p class="eyebrow reveal"><span class="dot"></span>Open to opportunities · {e(d["location"])}</p>
-      <h1 class="reveal">{e(d["name"])}</h1>
+      <h1 class="reveal">{e(d["displayName"])}</h1>
       <p class="rotator reveal" aria-live="polite"><span id="role">{e(d["roles"][0])}</span><span class="caret" aria-hidden="true"></span></p>
       <p class="lead reveal">{e(d["summary"])}</p>
       <div class="cta reveal">
@@ -196,7 +198,7 @@ def build():
   </section>
 </main>
 
-<footer class="wrap footer"><p>&copy; 2026 {e(d["name"])}</p><a href="#top">Back to top</a></footer>
+<footer class="wrap footer"><p>&copy; 2026 {e(d["displayName"])}</p><a href="#top">Back to top</a></footer>
 
 <button class="to-top icon-btn" id="to-top" aria-label="Back to top">{icon("up")}</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -217,6 +219,7 @@ def build():
 
 <script>window.PORTFOLIO = {data_js};</script>
 <script>window.ICONS = {json.dumps({k: icon(k) for k in ("external", "github", "lock")})};</script>
+<script src="background.js" defer></script>
 <script src="script.js" defer></script>
 </body>
 </html>

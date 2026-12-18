@@ -21,6 +21,7 @@
     progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
     nav.classList.toggle('scrolled', scrollY > 8);
     toTop.classList.toggle('show', scrollY > 600);
+    if (scrollY < innerHeight * 0.5) $$('.nav nav a').forEach((a) => a.classList.remove('active'));
   };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -32,7 +33,7 @@
   const spy = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (en.isIntersecting) {
-        links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+        links.forEach((a) => a.classList.toggle('active', scrollY > innerHeight * 0.5 && a.getAttribute('href') === '#' + en.target.id));
       }
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
@@ -49,17 +50,6 @@
     });
   }, { threshold: 0.12 });
   $$('.reveal').forEach((el) => reveal.observe(el));
-
-  // Hero glow follows the pointer
-  const hero = $('.hero');
-  const glow = $('.glow');
-  if (!reduceMotion) {
-    hero.addEventListener('pointermove', (ev) => {
-      const r = hero.getBoundingClientRect();
-      glow.style.setProperty('--mx', ((ev.clientX - r.left) / r.width) * 100 + '%');
-      glow.style.setProperty('--my', ((ev.clientY - r.top) / r.height) * 100 + '%');
-    });
-  }
 
   // Typing role rotator
   const roleEl = $('#role');

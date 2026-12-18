@@ -120,9 +120,6 @@ def build():
 <meta property="og:title" content="{e(d["name"])} | Portfolio &amp; Resume">
 <meta property="og:description" content="{e(d["role"])}. Projects in AI, data and full-stack web development.">
 <meta name="theme-color" content="#0f172a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>(function(){{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}})();</script>
 </head>

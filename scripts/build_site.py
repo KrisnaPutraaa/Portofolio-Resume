@@ -26,8 +26,12 @@ def project_card(p):
         links.append('<span class="muted">Private repository</span>')
     highlights = "".join(f"<li>{e(h)}</li>" for h in p.get("highlights", []))
     tags = "".join(f"<li>{e(t)}</li>" for t in p.get("tech", []))
+    image = ""
+    if p.get("image"):
+        image = f'<img class="shot" src="{e(p["image"])}" alt="{e(p.get("imageAlt", p["title"]))}" loading="lazy">'
     return f"""
-      <article class="project">
+      <article class="project{' has-image' if image else ''}">
+        {image}
         <header>
           <div>
             <h3>{e(p["title"])}</h3>
@@ -113,6 +117,9 @@ def build():
 </html>
 """
     SITE.mkdir(exist_ok=True)
+    for p in d["projects"]:
+        if p.get("image") and not (SITE / p["image"]).is_file():
+            raise SystemExit(f"Missing image: site/{p['image']}")
     (SITE / "index.html").write_text(page, encoding="utf-8")
     for name in ("resume.pdf", "cv.pdf"):
         shutil.copyfile(ROOT / "resume" / name, SITE / name)

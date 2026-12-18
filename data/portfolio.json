@@ -48,7 +48,9 @@
         "VGG16",
         "scikit-learn",
         "TensorFlow.js"
-      ]
+      ],
+      "image": "images/cyberbullying.jpg",
+      "imageAlt": "Browser demo of the multimodal cyberbullying detector"
     },
     {
       "title": "Hugging Face AI Model Trends",
@@ -69,7 +71,9 @@
         "Next.js",
         "TypeScript",
         "Recharts"
-      ]
+      ],
+      "image": "images/hf-trends.jpg",
+      "imageAlt": "Hugging Face AI model trends dashboard"
     },
     {
       "title": "Clinic Booking & Queue System",
@@ -91,7 +95,9 @@
         "Supabase",
         "PostgreSQL",
         "Vitest"
-      ]
+      ],
+      "image": "images/clinic.jpg",
+      "imageAlt": "Staff queue panel of the clinic booking system"
     },
     {
       "title": "Crypto RSI Heatmap",

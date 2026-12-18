@@ -44,7 +44,8 @@ img { max-width: 100%; display: block; }
 .progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--accent), var(--accent-2)); z-index: 60; }
 .nav { position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); background: color-mix(in srgb, var(--bg) 75%, transparent); border-bottom: 1px solid transparent; transition: border-color .3s; }
 .nav.scrolled { border-bottom-color: var(--line); }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+.nav-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 64px; gap: 16px; }
+.nav-actions { justify-self: end; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.01em; }
 .brand span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; font-size: .8rem; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
 .nav nav { display: flex; gap: 4px; }
@@ -199,6 +200,7 @@ dialog[open] { animation: pop .3s cubic-bezier(.2, .8, .2, 1); }
 }
 @media (max-width: 720px) {
   .nav nav { display: none; }
+  .nav-inner { grid-template-columns: 1fr auto; }
   .hero { padding: 72px 0 70px; }
   .cards, .skills, .certs { grid-template-columns: 1fr; }
   .contact-card { padding: 40px 22px; }

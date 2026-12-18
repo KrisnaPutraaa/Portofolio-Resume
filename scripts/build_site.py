@@ -127,7 +127,7 @@ def build():
 <div class="progress" aria-hidden="true"></div>
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="#top" aria-label="Back to top"><span>{e(initials(d["name"]))}</span>{e(d["name"].split()[-1])}</a>
+    <span class="nav-spacer" aria-hidden="true"></span>
     <nav aria-label="Sections">
       <a href="#about">About</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
     </nav>

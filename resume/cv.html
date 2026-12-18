@@ -2,23 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Putu Satya Krisnaputra - Resume</title>
+<title>Putu Satya Krisnaputra - Curriculum Vitae</title>
 <style>
 @font-face{font-family:G;font-weight:400;font-style:normal;src:url(node_modules/@fontsource/gelasio/files/gelasio-latin-400-normal.woff2)}
 @font-face{font-family:G;font-weight:400;font-style:italic;src:url(node_modules/@fontsource/gelasio/files/gelasio-latin-400-italic.woff2)}
 @font-face{font-family:G;font-weight:700;font-style:normal;src:url(node_modules/@fontsource/gelasio/files/gelasio-latin-700-normal.woff2)}
 @font-face{font-family:G;font-weight:700;font-style:italic;src:url(node_modules/@fontsource/gelasio/files/gelasio-latin-700-italic.woff2)}
-@page{size:A4;margin:10mm 13mm}
+@page{size:A4;margin:14mm 16mm}
 *{box-sizing:border-box}
-body{font-family:G,Georgia,serif;font-size:8.5pt;line-height:1.27;color:#111;margin:0}
+body{font-family:G,Georgia,serif;font-size:9.8pt;line-height:1.38;color:#111;margin:0}
 h1{text-align:center;font-weight:400;letter-spacing:.18em;font-size:19pt;margin:0 0 2px}
 .contact{text-align:center;font-size:8.2pt;margin-bottom:4px}
 .contact span{margin:0 5px}
 a{color:inherit;text-decoration:none}
-h2{font-size:9.5pt;letter-spacing:.12em;margin:6px 0 3px;padding-bottom:1px;border-bottom:1px solid #111}
+h2{font-size:10.5pt;letter-spacing:.12em;margin:12px 0 5px;break-after:avoid;padding-bottom:1px;border-bottom:1px solid #111}
 .row{display:flex;justify-content:space-between;gap:12px}
 .row .d{font-style:italic;white-space:nowrap}
-.t{margin-top:3px}
+.t{margin-top:7px}
+.proj{break-inside:avoid}
+.link{font-size:8.8pt;color:#444}
 .stack{font-style:italic}
 .priv{font-style:italic;font-weight:700;color:#666}
 ul{margin:1px 0 0;padding-left:13px}
@@ -28,69 +30,75 @@ p{margin:0}
 </head>
 <body>
 <h1>PUTU SATYA KRISNAPUTRA</h1>
+<div class="contact" style="font-style:italic;margin-bottom:2px">Curriculum Vitae · Full-Stack Developer &amp; QA Engineer</div>
 <div class="contact">+62 878-5197-0064<span>|</span>krisnaaa.putra2004@gmail.com<span>|</span>linkedin.com/in/krisnaaaputra<span>|</span>github.com/KrisnaPutraaa</div>
 
-<h2>SUMMARY</h2>
-<p>Final-year Informatics student at Telkom University with internship experience in Service Quality Assurance at <b>Telkomsel</b>. Hands-on across the SDLC: functional and non-functional testing, full-stack development (Next.js, Spring Boot, React, FastAPI), deep learning (TensorFlow/Keras), and large-scale data processing with Apache Spark.</p>
+<h2>PROFILE</h2>
+<p>Final-year Informatics student at Telkom University with internship experience in Service Quality Assurance at <b>Telkomsel</b>. Hands-on across the SDLC: functional and non-functional testing, full-stack development (Next.js, Spring Boot, React, FastAPI), deep learning (TensorFlow/Keras), time-series data analysis, and large-scale data processing with Apache Spark. Known for a quality-minded approach: building software end to end and testing it until it holds.</p>
 
 <h2>EDUCATION</h2>
 <div class="row"><div><b>Telkom University</b> — Bachelor of Informatics (S1 Informatika)</div><div class="d">2022 – Present</div></div>
+<ul><li>Final project: Multimodal Cyberbullying Detection using deep learning on text and images (see Projects).</li></ul>
 
 <h2>EXPERIENCE</h2>
 <div class="row"><div><b>Service Quality Assurance Intern</b>, <i>Telkomsel</i></div><div class="d">2025</div></div>
 <ul>
 <li>Executed <b>functional and non-functional testing</b> on digital applications and IT services, validating behaviour against technical and business requirements.</li>
 <li>Supported Quality Assurance activities across the <b>Software Development Life Cycle (SDLC)</b>, from requirement review through release verification.</li>
-<li>Partnered with product and engineering teams to triage defects and confirm fixes.</li>
+<li>Partnered with product and engineering teams to triage defects and confirm fixes, contributing to smoother, lower-defect releases.</li>
 </ul>
 
 <h2>PROJECTS</h2>
-<div class="row"><div><b>Multimodal Cyberbullying Detection — Final Project (Thesis)</b> | <span class="stack">Python, TensorFlow, Keras, GloVe, VGG16, scikit-learn, TensorFlow.js</span></div><div class="d">2026</div></div>
+<div class="proj"><div class="row"><div><b>Multimodal Cyberbullying Detection — Final Project (Thesis)</b> | <span class="stack">Python, TensorFlow, Keras, GloVe, VGG16, scikit-learn, TensorFlow.js</span></div><div class="d">2026</div></div>
 <ul>
 <li>Built a <b>Hybrid CNN-BiLSTM</b> text model (TF-IDF + GloVe feature expansion) combined with <b>VGG16</b> image features through late fusion to detect cyberbullying in Indonesian posts on Platform X.</li>
 <li>Trained on <b>43,656 labeled text + image posts</b>, evaluated with stratified group 5-fold cross-validation.</li>
 <li>Late fusion reached <b>83.62% accuracy</b> (Macro-F1 82.80%, AUC 0.894), statistically significant by McNemar’s test.</li>
-<li>Shipped a browser demo with TensorFlow.js inference on Hugging Face Spaces (huggingface.co/spaces/Krizpakez/deteksi-cyberbullying-multimodal).</li>
-</ul>
-<div class="row t"><div><b>Hugging Face AI Model Trends Dashboard</b> | <span class="stack">Python, Pandas, NumPy, Next.js, Recharts</span></div><div class="d">2026</div></div>
+<li>Shipped a browser demo with TensorFlow.js inference on Hugging Face Spaces.</li>
+<li class="link">github.com/KrisnaPutraaa/deteksi-cyberbullying-multimodal · huggingface.co/spaces/Krizpakez/deteksi-cyberbullying-multimodal</li>
+</ul></div>
+<div class="proj"><div class="row t"><div><b>Hugging Face AI Model Trends — Time-Series Analysis &amp; Dashboard</b> | <span class="stack">Python, Pandas, NumPy, Matplotlib, Jupyter, Next.js, TypeScript, Recharts</span></div><div class="d">2026</div></div>
 <ul>
-<li>Analysed <b>564,079 models</b> from the Hugging Face API, comparing text, image and video model growth 2022–2026.</li>
-<li>Applied <b>moving averages</b> and linear trend fits; built an interactive dashboard with auto-generated insights.</li>
-</ul>
-<div class="row t"><div><b>Clinic Booking &amp; Queue System</b> | <span class="stack">Next.js, React, TypeScript, Tailwind CSS, Supabase, PostgreSQL, Vitest</span></div><div class="d">2026</div></div>
+<li>Collected data from the public <b>Hugging Face Models API</b> (1.1M models scanned) and analysed <b>564,079</b> text, image and video generation models, aggregated into 58 monthly data points (March 2022 – December 2026).</li>
+<li>Applied 3- and 6-month <b>moving averages</b> and a linear least-squares trend fit in a Jupyter notebook (pandas, NumPy, Matplotlib).</li>
+<li>Built a fully static <b>Next.js + Recharts</b> dashboard with category and year filters, seven chart types, auto-generated insights, and light/dark mode.</li>
+<li class="link">github.com/KrisnaPutraaa/huggingface-ai-model-trends-dashboard</li>
+</ul></div>
+<div class="proj"><div class="row t"><div><b>Clinic Booking &amp; Queue System</b> | <span class="stack">Next.js, React, TypeScript, Tailwind CSS, Supabase, PostgreSQL, Vitest</span></div><div class="d">2026</div></div>
 <ul>
-<li>Built a full-stack clinic queue and booking platform for an ENT specialist practice, live at antrean-dr-dhena.vercel.app.</li>
+<li>Built a full-stack clinic queue and booking platform for an ENT specialist practice.</li>
 <li>Implemented secure patient booking via <b>Server Actions</b> with Cloudflare Turnstile bot protection and daily queue tokens.</li>
 <li>Designed a role-based staff portal (doctor, nurse, owner) with <b>Supabase Auth</b> and PostgreSQL <b>Row Level Security</b>; covered schedule and quota logic with Vitest.</li>
-</ul>
-<div class="row t"><div><b>Crypto RSI Heatmap — Real-Time Market Analysis Platform</b> | <span class="stack">Python, FastAPI, React, TypeScript, Tailwind CSS, Binance API, Google Gemini</span></div><div class="d">2026</div></div>
+<li class="link">antrean-dr-dhena.vercel.app · github.com/KrisnaPutraaa/Sistem_Booking_PraktikDokter</li>
+</ul></div>
+<div class="proj"><div class="row t"><div><b>Crypto RSI Heatmap — Real-Time Market Analysis Platform</b> | <span class="stack">Python, FastAPI, React, TypeScript, Tailwind CSS, Binance API, Google Gemini</span></div><div class="d">2026</div></div>
 <ul>
 <li>Built the <b>FastAPI REST layer</b> serving multi-timeframe RSI heatmap data (15m to 1w) from the Binance API to a React/TypeScript frontend.</li>
-<li>Integrated a <b>Google Gemini-powered</b> analysis chatbot endpoint with rate-limit handling.</li>
+<li>Integrated a <b>Google Gemini-powered</b> fundamental analysis and trading chatbot endpoint, with API-key configuration and rate-limit handling.</li>
 <li>Established the <b>automated test suite</b> — pytest on the backend, Vitest + React Testing Library on the frontend — running through GitHub Actions CI.</li>
-</ul>
-<div class="row t"><div><b>Cardiovascular Risk Prediction — Big Data Pipeline</b> | <span class="stack">Apache Spark (PySpark), Spark MLlib, Pandas, Matplotlib</span></div><div class="d">2026</div></div>
+</ul></div>
+<div class="proj"><div class="row t"><div><b>Cardiovascular Risk Prediction — Big Data Pipeline</b> | <span class="stack">Apache Spark (PySpark), Spark MLlib, Pandas, Matplotlib</span></div><div class="d">2026</div></div>
 <ul>
-<li>Engineered an end-to-end Spark pipeline over a <b>70,000-record</b> medical dataset: cleaning, feature transformation, distributed training.</li>
+<li>Engineered an end-to-end pipeline over a <b>70,000-record</b> medical dataset on Apache Spark, covering cleaning, feature transformation, and distributed training.</li>
 <li>Trained a <b>Random Forest classifier</b> in Spark MLlib; produced feature-importance charts identifying dominant clinical risk factors.</li>
-</ul>
-<div class="row t"><div><b>Full-Stack Web Application — OOP Project</b> <span class="priv">(private repository)</span> | <span class="stack">Java Spring Boot, React.js, Tailwind CSS, MySQL</span></div><div class="d">2025</div></div>
+</ul></div>
+<div class="proj"><div class="row t"><div><b>Full-Stack Web Application — OOP Project</b> <span class="priv">(private repository)</span> | <span class="stack">Java Spring Boot, React.js, Tailwind CSS, MySQL</span></div><div class="d">2025</div></div>
 <ul>
-<li>Built a full-stack CRUD application with a <b>Spring Boot</b> backend, <b>React.js + Tailwind CSS</b> frontend, and MySQL storage.</li>
-</ul>
-<div class="row t"><div><b>Autonomous Monitoring Bot — IoT Automation</b> <span class="priv">(private repository)</span> | <span class="stack">Python, Telegram Bot API, IoT</span></div><div class="d">2025</div></div>
+<li>Built a full-stack CRUD application with a <b>Spring Boot</b> backend, <b>React.js + Tailwind CSS</b> frontend, and MySQL storage, modelling the relational schema end to end.</li>
+</ul></div>
+<div class="proj"><div class="row t"><div><b>Autonomous Monitoring Bot — IoT Automation</b> <span class="priv">(private repository)</span> | <span class="stack">Python, Telegram Bot API, IoT</span></div><div class="d">2025</div></div>
 <ul>
 <li>Co-developed a Telegram bot connected to IoT devices for real-time status reporting, alert routing, and remote automation commands.</li>
-</ul>
-<div class="row t"><div><b>Hall of Fame Prototype — GitHub Workflow Simulation</b> | <span class="stack">HTML, CSS, GitHub Issues, Pull Requests, Code Review</span></div><div class="d">2025</div></div>
+</ul></div>
+<div class="proj"><div class="row t"><div><b>Hall of Fame Prototype — GitHub Workflow Simulation</b> | <span class="stack">HTML, CSS, GitHub Issues, Pull Requests, Code Review</span></div><div class="d">2025</div></div>
 <ul>
 <li>Delivered a website prototype as the assigned programmer in a simulated professional GitHub workflow; finished with a zero-violation audit (<b>4 issues, 4 pull requests, 4 merges</b>).</li>
-</ul>
+</ul></div>
 
 <h2>TECHNICAL SKILLS</h2>
 <p><b>Languages</b>: Python, Java, JavaScript, TypeScript, Go, SQL, HTML/CSS</p>
 <p><b>Backend &amp; Data</b>: Next.js, Spring Boot, FastAPI, Supabase, PostgreSQL, MySQL, Apache Spark (PySpark), Spark MLlib, Pandas, NumPy</p>
-<p><b>Machine Learning</b>: TensorFlow, Keras, scikit-learn, TensorFlow.js, CNN/BiLSTM, VGG16, GloVe</p>
+<p><b>Machine Learning &amp; AI</b>: TensorFlow, Keras, scikit-learn, TensorFlow.js, CNN/BiLSTM, VGG16, GloVe, Hugging Face</p>
 <p><b>Frontend</b>: React.js, Next.js, Tailwind CSS, Recharts, REST API integration</p>
 <p><b>QA &amp; Testing</b>: Functional &amp; Non-Functional Testing, SDLC, pytest, Vitest, GitHub Actions CI</p>
 <p><b>Tools</b>: Git &amp; GitHub, Google Colab, Jupyter, Figma, Postman, Vercel</p>

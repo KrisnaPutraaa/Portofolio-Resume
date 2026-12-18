@@ -22,7 +22,10 @@ a:hover { text-decoration: underline; }
 .contact { font-size: .92rem; color: var(--muted); margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; }
 .actions { margin: 24px 0 32px; }
 .button { display: inline-block; background: var(--accent); color: #fff; padding: 10px 22px; border-radius: 4px; font-size: .95rem; font-weight: 600; }
-.button:hover { background: #162b47; text-decoration: none; }
+.button.secondary { background: #fff; color: var(--accent); border: 1px solid var(--accent); margin-left: 8px; }
+.button.secondary:hover { background: var(--soft); }
+.button:hover { text-decoration: none; }
+.button:not(.secondary):hover { background: #162b47; }
 nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; padding-bottom: 14px; font-size: .88rem; text-transform: uppercase; letter-spacing: .08em; }
 nav a { color: var(--ink); }
 

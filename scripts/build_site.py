@@ -1,7 +1,7 @@
 """Build the static portfolio website from data/portfolio.json.
 
 Usage: python scripts/build_site.py
-Writes site/index.html and copies resume/cv.pdf to site/cv.pdf.
+Writes site/index.html and copies resume/resume.pdf and resume/cv.pdf into site/.
 """
 import html
 import json
@@ -93,7 +93,7 @@ def build():
       <span aria-hidden="true">|</span>
       <span>{e(d["location"])}</span>
     </p>
-    <p class="actions"><a class="button" href="cv.pdf" download>Download Resume (PDF)</a></p>
+    <p class="actions"><a class="button" href="resume.pdf" download>Download Resume</a> <a class="button secondary" href="cv.pdf" download>Download CV</a></p>
   </div>
   <nav class="wrap" aria-label="Sections">
     <a href="#summary">Summary</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#certifications">Certifications</a>
@@ -114,7 +114,8 @@ def build():
 """
     SITE.mkdir(exist_ok=True)
     (SITE / "index.html").write_text(page, encoding="utf-8")
-    shutil.copyfile(ROOT / "resume" / "cv.pdf", SITE / "cv.pdf")
+    for name in ("resume.pdf", "cv.pdf"):
+        shutil.copyfile(ROOT / "resume" / name, SITE / name)
     print("Built site/index.html")
 
 

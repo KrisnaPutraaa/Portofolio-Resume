@@ -3,7 +3,8 @@
 **Full-Stack Developer & QA Engineer** · Indonesia
 
 🌐 **Website:** https://krisnaputraaa.github.io/Portofolio-Resume/  
-📄 **Resume (PDF):** [resume/cv.pdf](resume/cv.pdf)
+📄 **Resume (1 page):** [resume/resume.pdf](resume/resume.pdf)  
+📑 **Curriculum Vitae (detailed):** [resume/cv.pdf](resume/cv.pdf)
 
 ## Summary
 
@@ -30,19 +31,20 @@ Full details for every project, experience, skills and certifications are on the
 data/portfolio.json        All website content (single source of truth)
 scripts/build_site.py      Generates site/index.html from the data
 site/style.css            Website styles
-resume/cv.html            Resume source (A4, one page)
-resume/cv.pdf             Resume PDF, also served by the website
+resume/resume.html        Resume source (concise, one A4 page)
+resume/cv.html            CV source (detailed, two A4 pages)
+resume/*.pdf              Rendered PDFs, also served by the website
 .github/workflows/        Builds and deploys the website to GitHub Pages
 ```
 
 ## Updating the website
 
-1. Edit `data/portfolio.json` (and `resume/cv.html` if the resume should change).
+1. Edit `data/portfolio.json` (and `resume/resume.html` / `resume/cv.html` if the documents should change).
 2. Push to `main`. GitHub Actions rebuilds the site and deploys it to GitHub Pages automatically.
 
 Preview locally with `python scripts/build_site.py`, then open `site/index.html`.
 
-To regenerate the resume PDF: `cd resume && npm install && npm run build`.
+To regenerate both PDFs: `cd resume && npm install && npm run build`.
 
 ## Contact
 

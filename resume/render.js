@@ -1,5 +1,13 @@
-const {chromium}=require('playwright');
-(async()=>{const b=await chromium.launch();const p=await b.newPage();
-await p.goto('file://'+require('path').join(__dirname,'cv.html')+'');await p.evaluate(()=>document.fonts.ready);
-await p.pdf({path:require('path').join(__dirname,'cv.pdf'),format:'A4',printBackground:true,preferCSSPageSize:true});
-await b.close();})();
+// Renders resume.html and cv.html to A4 PDFs. Run: npm install && npm run build
+const path = require('path');
+const { chromium } = require('playwright');
+(async () => {
+  const browser = await chromium.launch();
+  for (const name of ['resume', 'cv']) {
+    const page = await browser.newPage();
+    await page.goto('file://' + path.join(__dirname, name + '.html'));
+    await page.evaluate(() => document.fonts.ready);
+    await page.pdf({ path: path.join(__dirname, name + '.pdf'), format: 'A4', printBackground: true, preferCSSPageSize: true });
+  }
+  await browser.close();
+})();

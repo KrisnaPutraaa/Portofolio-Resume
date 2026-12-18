@@ -1,0 +1,51 @@
+# Putu Satya Krisnaputra: Portfolio & Resume
+
+**Full-Stack Developer & QA Engineer** · Indonesia
+
+🌐 **Website:** https://krisnaputraaa.github.io/Portofolio-Resume/  
+📄 **Resume (PDF):** [resume/cv.pdf](resume/cv.pdf)
+
+## Summary
+
+Final-year Informatics student at Telkom University with internship experience in Service Quality Assurance at Telkomsel. Experienced across the software development life cycle: functional and non-functional testing, full-stack development (Next.js, Spring Boot, React, FastAPI), deep learning (TensorFlow/Keras), time-series data analysis, and large-scale data processing with Apache Spark.
+
+## Selected projects
+
+| Project | Year | Stack | Links |
+|---|---|---|---|
+| **Multimodal Cyberbullying Detection**<br>Final project · text + image deep learning | 2026 | Python, TensorFlow, Keras, GloVe, VGG16, scikit-learn, TensorFlow.js | [Demo](https://huggingface.co/spaces/Krizpakez/deteksi-cyberbullying-multimodal) · [Code](https://github.com/KrisnaPutraaa/deteksi-cyberbullying-multimodal) |
+| **Hugging Face AI Model Trends**<br>Time-series analysis & interactive dashboard | 2026 | Python, Pandas, NumPy, Jupyter, Next.js, TypeScript, Recharts | [Code](https://github.com/KrisnaPutraaa/huggingface-ai-model-trends-dashboard) |
+| **Clinic Booking & Queue System**<br>Patient queue & clinic booking web app | 2026 | Next.js, React, TypeScript, Tailwind, Supabase, PostgreSQL, Vitest | [Demo](https://antrean-dr-dhena.vercel.app) · [Code](https://github.com/KrisnaPutraaa/Sistem_Booking_PraktikDokter) |
+| **Crypto RSI Heatmap**<br>Real-time market analysis platform | 2026 | Python, FastAPI, React, TypeScript, Tailwind, Gemini |  |
+| **Cardiovascular Risk Prediction**<br>Big data pipeline | 2026 | PySpark, Spark MLlib, Pandas, Matplotlib | [Code](https://github.com/krizpakez-beep/Tugas-Besar-BigData-Health-Analysis) |
+| **Full-Stack Web App**<br>Object-oriented programming project | 2025 | Java, Spring Boot, React, MySQL | Private |
+| **Autonomous Monitoring Bot**<br>IoT automation | 2025 | Python, Telegram Bot API, IoT | Private |
+| **Hall of Fame Prototype**<br>GitHub workflow simulation | 2025 | HTML, CSS, GitHub Flow |  |
+
+Full details for every project, experience, skills and certifications are on the website.
+
+## Repository structure
+
+```
+data/portfolio.json        All website content (single source of truth)
+scripts/build_site.py      Generates site/index.html from the data
+site/style.css            Website styles
+resume/cv.html            Resume source (A4, one page)
+resume/cv.pdf             Resume PDF, also served by the website
+.github/workflows/        Builds and deploys the website to GitHub Pages
+```
+
+## Updating the website
+
+1. Edit `data/portfolio.json` (and `resume/cv.html` if the resume should change).
+2. Push to `main`. GitHub Actions rebuilds the site and deploys it to GitHub Pages automatically.
+
+Preview locally with `python scripts/build_site.py`, then open `site/index.html`.
+
+To regenerate the resume PDF: `cd resume && npm install && npm run build`.
+
+## Contact
+
+- Email: krisnaaa.putra2004@gmail.com
+- LinkedIn: https://linkedin.com/in/krisnaaaputra
+- GitHub: https://github.com/KrisnaPutraaa

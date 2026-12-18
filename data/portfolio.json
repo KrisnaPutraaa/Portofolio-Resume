@@ -1,0 +1,270 @@
+{
+  "name": "Putu Satya Krisnaputra",
+  "role": "Full-Stack Developer & QA Engineer",
+  "location": "Indonesia",
+  "email": "krisnaaa.putra2004@gmail.com",
+  "links": {
+    "github": "https://github.com/KrisnaPutraaa",
+    "linkedin": "https://linkedin.com/in/krisnaaaputra"
+  },
+  "summary": "Final-year Informatics student at Telkom University with internship experience in Service Quality Assurance at Telkomsel. Experienced across the software development life cycle: functional and non-functional testing, full-stack development (Next.js, Spring Boot, React, FastAPI), deep learning (TensorFlow/Keras), time-series data analysis, and large-scale data processing with Apache Spark.",
+  "education": [
+    {
+      "school": "Telkom University",
+      "degree": "Bachelor of Informatics",
+      "period": "2022 – Present"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Service Quality Assurance Intern",
+      "company": "Telkomsel",
+      "period": "2025",
+      "points": [
+        "Executed functional and non-functional testing on digital applications and IT services, validating behaviour against technical and business requirements.",
+        "Supported QA activities across the SDLC, from requirement review through release verification.",
+        "Partnered with product and engineering teams to triage defects and confirm fixes, contributing to smoother, lower-defect releases."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Multimodal Cyberbullying Detection",
+      "subtitle": "Final project · text + image deep learning",
+      "year": "2026",
+      "github": "https://github.com/KrisnaPutraaa/deteksi-cyberbullying-multimodal",
+      "link": "https://huggingface.co/spaces/Krizpakez/deteksi-cyberbullying-multimodal",
+      "description": "Detects cyberbullying in Indonesian posts on Platform X by combining a Hybrid CNN-BiLSTM text model (TF-IDF + GloVe feature expansion) with VGG16 image features through late fusion.",
+      "highlights": [
+        "43,656 labeled text + image posts, evaluated with stratified group 5-fold cross-validation",
+        "Late fusion reached 83.62% accuracy (Macro-F1 82.80%, AUC 0.894), significant by McNemar’s test",
+        "Browser demo with TensorFlow.js inference, hosted on Hugging Face Spaces"
+      ],
+      "tech": [
+        "Python",
+        "TensorFlow",
+        "Keras",
+        "GloVe",
+        "VGG16",
+        "scikit-learn",
+        "TensorFlow.js"
+      ]
+    },
+    {
+      "title": "Hugging Face AI Model Trends",
+      "subtitle": "Time-series analysis & interactive dashboard",
+      "year": "2026",
+      "github": "https://github.com/KrisnaPutraaa/huggingface-ai-model-trends-dashboard",
+      "description": "Tracks how open-source text, image and video generation models on Hugging Face grew from March 2022 to December 2026, using data collected from the public Hugging Face Models API.",
+      "highlights": [
+        "564,079 models analysed out of 1.1M scanned, aggregated into 58 monthly data points",
+        "3- and 6-month moving averages plus a linear trend fit, with auto-generated insights",
+        "Static Next.js + Recharts dashboard with category and year filters, light & dark mode"
+      ],
+      "tech": [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "Jupyter",
+        "Next.js",
+        "TypeScript",
+        "Recharts"
+      ]
+    },
+    {
+      "title": "Clinic Booking & Queue System",
+      "subtitle": "Patient queue & clinic booking web app",
+      "year": "2026",
+      "link": "https://antrean-dr-dhena.vercel.app",
+      "github": "https://github.com/KrisnaPutraaa/Sistem_Booking_PraktikDokter",
+      "description": "A full-stack clinic queue and booking platform for dr. Luh Putu Dhena Purwaningsih, Sp.THT-KL with daily queue tokens, multi-role staff management, and bot protection.",
+      "highlights": [
+        "Secure patient queue booking via Server Actions with Cloudflare Turnstile verification",
+        "Role-based staff portal (doctor, nurse, owner) with Supabase Auth & PostgreSQL Row Level Security (RLS)",
+        "Dynamic schedule & quota controls with automated Vitest test suite"
+      ],
+      "tech": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind",
+        "Supabase",
+        "PostgreSQL",
+        "Vitest"
+      ]
+    },
+    {
+      "title": "Crypto RSI Heatmap",
+      "subtitle": "Real-time market analysis platform",
+      "year": "2026",
+      "description": "A FastAPI + React platform that serves multi-timeframe RSI heatmaps from the Binance API, with a Gemini-powered analysis chatbot.",
+      "highlights": [
+        "FastAPI REST layer serving RSI data from 15m to 1w",
+        "Gemini chatbot endpoint with rate-limit handling",
+        "pytest + Vitest suites running on GitHub Actions CI"
+      ],
+      "tech": [
+        "Python",
+        "FastAPI",
+        "React",
+        "TypeScript",
+        "Tailwind",
+        "Gemini"
+      ]
+    },
+    {
+      "title": "Cardiovascular Risk Prediction",
+      "subtitle": "Big data pipeline",
+      "year": "2026",
+      "github": "https://github.com/krizpakez-beep/Tugas-Besar-BigData-Health-Analysis",
+      "description": "An end-to-end Apache Spark pipeline over 70,000 medical records, training a Random Forest classifier to predict cardiovascular risk.",
+      "highlights": [
+        "Distributed cleaning, feature transformation and training",
+        "Random Forest classifier in Spark MLlib",
+        "Feature-importance charts of key clinical risk factors"
+      ],
+      "tech": [
+        "PySpark",
+        "Spark MLlib",
+        "Pandas",
+        "Matplotlib"
+      ]
+    },
+    {
+      "title": "Full-Stack Web App",
+      "subtitle": "Object-oriented programming project",
+      "year": "2025",
+      "private": true,
+      "description": "A full-stack CRUD application with a Spring Boot backend, React + Tailwind frontend and MySQL storage.",
+      "highlights": [],
+      "tech": [
+        "Java",
+        "Spring Boot",
+        "React",
+        "MySQL"
+      ]
+    },
+    {
+      "title": "Autonomous Monitoring Bot",
+      "subtitle": "IoT automation",
+      "year": "2025",
+      "private": true,
+      "description": "A Telegram bot connected to IoT devices for real-time status reporting and remote automation commands.",
+      "highlights": [],
+      "tech": [
+        "Python",
+        "Telegram Bot API",
+        "IoT"
+      ]
+    },
+    {
+      "title": "Hall of Fame Prototype",
+      "subtitle": "GitHub workflow simulation",
+      "year": "2025",
+      "description": "A website prototype built in a simulated professional GitHub workflow — finished with a zero-violation audit.",
+      "highlights": [],
+      "tech": [
+        "HTML",
+        "CSS",
+        "GitHub Flow"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "Languages",
+      "items": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "Go",
+        "SQL",
+        "HTML/CSS"
+      ]
+    },
+    {
+      "name": "Backend & Data",
+      "items": [
+        "Next.js",
+        "Spring Boot",
+        "FastAPI",
+        "Supabase",
+        "PostgreSQL",
+        "Apache Spark",
+        "Spark MLlib",
+        "MySQL",
+        "Pandas",
+        "NumPy"
+      ]
+    },
+    {
+      "name": "Machine Learning & AI",
+      "items": [
+        "TensorFlow",
+        "Keras",
+        "scikit-learn",
+        "TensorFlow.js",
+        "CNN / BiLSTM",
+        "VGG16",
+        "GloVe",
+        "Hugging Face"
+      ]
+    },
+    {
+      "name": "Frontend",
+      "items": [
+        "React.js",
+        "Next.js",
+        "Tailwind CSS",
+        "Recharts",
+        "REST API"
+      ]
+    },
+    {
+      "name": "QA & Testing",
+      "items": [
+        "Functional testing",
+        "Non-functional testing",
+        "SDLC",
+        "pytest",
+        "Vitest",
+        "GitHub Actions CI"
+      ]
+    },
+    {
+      "name": "Tools",
+      "items": [
+        "Git & GitHub",
+        "Google Colab",
+        "Jupyter",
+        "Figma",
+        "Postman",
+        "Vercel"
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "IBM Big Data 101",
+      "issuer": "Cognitive Class",
+      "year": "2026"
+    },
+    {
+      "name": "Full-Stack Web Development",
+      "issuer": "Udemy"
+    },
+    {
+      "name": "Figma UI/UX Design Essentials",
+      "issuer": "Udemy"
+    },
+    {
+      "name": "Fundamentals of Digital Marketing",
+      "issuer": "Google"
+    },
+    {
+      "name": "Entrepreneurship International",
+      "issuer": "Tel-U Career"
+    }
+  ]
+}

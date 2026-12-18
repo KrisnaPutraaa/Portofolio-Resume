@@ -50,7 +50,8 @@
         "TensorFlow.js"
       ],
       "image": "images/cyberbullying.jpg",
-      "imageAlt": "Browser demo of the multimodal cyberbullying detector"
+      "imageAlt": "Browser demo of the multimodal cyberbullying detector",
+      "category": "ai"
     },
     {
       "title": "Hugging Face AI Model Trends",
@@ -73,7 +74,8 @@
         "Recharts"
       ],
       "image": "images/hf-trends.jpg",
-      "imageAlt": "Hugging Face AI model trends dashboard"
+      "imageAlt": "Hugging Face AI model trends dashboard",
+      "category": "ai"
     },
     {
       "title": "Clinic Booking & Queue System",
@@ -97,7 +99,8 @@
         "Vitest"
       ],
       "image": "images/clinic.jpg",
-      "imageAlt": "Staff queue panel of the clinic booking system"
+      "imageAlt": "Staff queue panel of the clinic booking system",
+      "category": "web"
     },
     {
       "title": "Crypto RSI Heatmap",
@@ -116,7 +119,9 @@
         "TypeScript",
         "Tailwind",
         "Gemini"
-      ]
+      ],
+      "category": "web",
+      "mark": "RSI"
     },
     {
       "title": "Cardiovascular Risk Prediction",
@@ -134,7 +139,9 @@
         "Spark MLlib",
         "Pandas",
         "Matplotlib"
-      ]
+      ],
+      "category": "ai",
+      "mark": "ML"
     },
     {
       "title": "Full-Stack Web App",
@@ -148,7 +155,9 @@
         "Spring Boot",
         "React",
         "MySQL"
-      ]
+      ],
+      "category": "web",
+      "mark": "</>"
     },
     {
       "title": "Autonomous Monitoring Bot",
@@ -161,7 +170,9 @@
         "Python",
         "Telegram Bot API",
         "IoT"
-      ]
+      ],
+      "category": "other",
+      "mark": "IoT"
     },
     {
       "title": "Hall of Fame Prototype",
@@ -173,7 +184,9 @@
         "HTML",
         "CSS",
         "GitHub Flow"
-      ]
+      ],
+      "category": "web",
+      "mark": "HoF"
     }
   ],
   "skills": [
@@ -271,6 +284,34 @@
     {
       "name": "Entrepreneurship International",
       "issuer": "Tel-U Career"
+    }
+  ],
+  "categories": {
+    "ai": "AI & Data",
+    "web": "Web & Full-Stack",
+    "other": "IoT & Automation"
+  },
+  "roles": [
+    "Full-Stack Developer",
+    "QA Engineer",
+    "AI & Data Enthusiast"
+  ],
+  "stats": [
+    {
+      "value": "8",
+      "label": "Projects built"
+    },
+    {
+      "value": "564K",
+      "label": "AI models analysed"
+    },
+    {
+      "value": "83.62%",
+      "label": "Thesis model accuracy"
+    },
+    {
+      "value": "70K",
+      "label": "Medical records processed"
     }
   ]
 }

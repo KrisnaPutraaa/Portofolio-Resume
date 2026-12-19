@@ -30,9 +30,8 @@ Full details for every project, experience, skills and certifications are on the
 ```
 data/portfolio.json        All website content (single source of truth)
 scripts/build_site.py      Generates site/index.html from the data
-site/style.css            Website styles
-site/background.js        Animated voxel-style landscape (original, procedural)
-site/fonts/               Monocraft pixel font (SIL OFL)
+site/style.css            Swiss-style design (12-column grid, Inter Tight, red accent)
+site/fonts/               Inter Tight (SIL OFL)
 site/script.js            Interactions (filters, project modal, theme, animations)
 site/images/              Project screenshots (set "image" in the data)
 resume/resume.html        Resume source (concise, one A4 page)

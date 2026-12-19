@@ -52,9 +52,10 @@ def project_card(i, p, categories):
         tags += f'<li class="more">+{more}</li>'
     return f"""
         <article class="card reveal" data-category="{e(p["category"])}" data-index="{i}" tabindex="0" role="button" aria-label="Open details for {e(p["title"])}">
-          <div class="media">{media}<span class="badge">{e(categories[p["category"]])}</span></div>
+          <div class="card-top"><span class="num">{i + 1:02d}</span><span class="badge">{e(categories[p["category"]])}</span><span class="year">{e(p["year"])}</span></div>
+          <div class="media">{media}</div>
           <div class="card-body">
-            <div class="card-head"><h3>{e(p["title"])}</h3><span class="year">{e(p["year"])}</span></div>
+            <h3>{e(p["title"])}</h3>
             <p class="subtitle">{e(p["subtitle"])}</p>
             <p class="desc">{e(p["description"])}</p>
             <ul class="tags">{tags}</ul>
@@ -63,33 +64,42 @@ def project_card(i, p, categories):
         </article>"""
 
 
+def section_head(num, label, title, note=""):
+    note_html = f'<p class="sh-note">{note}</p>' if note else ""
+    return f"""<div class="sh reveal"><div class="sh-meta"><span class="sh-num">{num}</span><span class="sh-label">{label}</span></div><h2>{title}</h2>{note_html}</div>"""
+
+
+MARK = """<svg class="mark" viewBox="0 40 400 360" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
+  <rect x="40" y="40" width="80" height="360"/>
+  <polygon points="120,220 300,40 400,40 400,100 180,320 120,320"/>
+  <polygon points="190,250 245,195 400,350 400,400 340,400"/>
+</svg>"""
+
+
 def build():
     d = json.loads((ROOT / "data" / "portfolio.json").read_text(encoding="utf-8"))
     cats = d["categories"]
     linkedin, github = d["links"]["linkedin"], d["links"]["github"]
 
     stats = "".join(
-        f'<div class="stat reveal"><strong data-count="{e(s["value"])}">{e(s["value"])}</strong><span>{e(s["label"])}</span></div>'
-        for s in d["stats"]
+        f'<div class="stat reveal"><span class="stat-i">{i + 1:02d}</span><strong data-count="{e(s["value"])}">{e(s["value"])}</strong><span class="stat-l">{e(s["label"])}</span></div>'
+        for i, s in enumerate(d["stats"])
     )
     timeline = "".join(
         f"""
-        <div class="t-item reveal">
-          <span class="t-dot"></span>
-          <div class="t-card">
-            <div class="t-head"><div><h3>{e(x["role"])}</h3><p class="org">{e(x["company"])}</p></div><span class="pill">{e(x["period"])}</span></div>
-            <ul>{"".join(f"<li>{e(pt)}</li>" for pt in x["points"])}</ul>
-          </div>
+        <div class="row reveal">
+          <span class="row-period">{e(x["period"])}</span>
+          <div class="row-main"><h3>{e(x["role"])}</h3><p class="org">{e(x["company"])}</p></div>
+          <ul class="row-points">{"".join(f"<li>{e(pt)}</li>" for pt in x["points"])}</ul>
         </div>"""
         for x in d["experience"]
     )
     for x in d["education"]:
         timeline += f"""
-        <div class="t-item reveal">
-          <span class="t-dot"></span>
-          <div class="t-card">
-            <div class="t-head"><div><h3>{e(x["school"])}</h3><p class="org">{e(x["degree"])}</p></div><span class="pill">{e(x["period"])}</span></div>
-          </div>
+        <div class="row reveal">
+          <span class="row-period">{e(x["period"])}</span>
+          <div class="row-main"><h3>{e(x["school"])}</h3><p class="org">{e(x["degree"])}</p></div>
+          <p class="row-points row-tag">Education</p>
         </div>"""
     used = []
     for p in d["projects"]:
@@ -101,13 +111,14 @@ def build():
     )
     cards = "".join(project_card(i, p, cats) for i, p in enumerate(d["projects"]))
     skills = "".join(
-        f'<div class="skill-group reveal"><h3>{e(g["name"])}</h3><ul>{"".join(f"<li>{e(s)}</li>" for s in g["items"])}</ul></div>'
-        for g in d["skills"]
+        f'<div class="skill-group reveal"><h3><span>{i + 1:02d}</span>{e(g["name"])}</h3><ul>{"".join(f"<li>{e(s)}</li>" for s in g["items"])}</ul></div>'
+        for i, g in enumerate(d["skills"])
     )
     certs = "".join(
-        f'<li class="reveal"><span class="cert-name">{(f'<a href="{e(c["url"])}" target="_blank" rel="noopener">{e(c["name"])} ↗</a>') if c.get("url") else e(c["name"])}</span><span class="cert-meta">{e(c["issuer"])}{" · " + e(c["year"]) if c.get("year") else ""}</span></li>'
-        for c in d["certifications"]
+        f'<li class="reveal"><span class="cert-i">{i + 1:02d}</span><span class="cert-name">{(f'<a href="{e(c["url"])}" target="_blank" rel="noopener">{e(c["name"])} ↗</a>') if c.get("url") else e(c["name"])}</span><span class="cert-meta">{e(c["issuer"])}</span><span class="cert-year">{e(c.get("year", "—"))}</span></li>'
+        for i, c in enumerate(d["certifications"])
     )
+    roles = "".join(f"<span>{e(r)}</span>" for r in d["roles"])
     data_js = json.dumps({"projects": d["projects"], "categories": cats, "roles": d["roles"]}, ensure_ascii=False).replace("</", "<\\/")
 
     page = f"""<!DOCTYPE html>
@@ -119,21 +130,19 @@ def build():
 <meta name="description" content="{e(d["name"])}, {e(d["role"])}. Portfolio, projects, resume and CV.">
 <meta property="og:title" content="{e(d["displayName"])} | Portfolio &amp; Resume">
 <meta property="og:description" content="{e(d["role"])}. Projects in AI, data and full-stack web development.">
-<meta name="theme-color" content="#04060f">
+<meta name="theme-color" content="#ededea">
+<link rel="preload" href="fonts/inter-tight-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>(function(){{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}})();</script>
 </head>
 <body>
-<div class="scene" id="scene" aria-hidden="true">
-  <canvas data-layer="sky"></canvas><canvas data-layer="back"></canvas><canvas data-layer="far"></canvas><canvas data-layer="mid"></canvas><canvas data-layer="near"></canvas><canvas data-layer="front"></canvas>
-  <div class="scene-veil"></div>
-</div>
+<div class="grid-lines" aria-hidden="true"><div class="wrap"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 <div class="progress" aria-hidden="true"></div>
 <header class="nav">
   <div class="wrap nav-inner">
-    <span class="nav-spacer" aria-hidden="true"></span>
+    <a class="brand" href="#top">{e(d["displayName"])}</a>
     <nav aria-label="Sections">
-      <a href="#about">About</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      <a href="#about"><span>01</span>About</a><a href="#journey"><span>02</span>Journey</a><a href="#projects"><span>03</span>Projects</a><a href="#skills"><span>04</span>Skills</a><a href="#contact"><span>05</span>Contact</a>
     </nav>
     <div class="nav-actions">
       <button class="icon-btn" id="theme" aria-label="Toggle dark mode">{icon("moon", "ic moon")}{icon("sun", "ic sun")}</button>
@@ -143,18 +152,27 @@ def build():
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="wrap hero-inner">
-      <p class="eyebrow reveal"><span class="dot"></span>Open to opportunities · {e(d["location"])}</p>
-      <h1 class="reveal">{e(d["displayName"])}</h1>
-      <p class="rotator reveal" aria-live="polite"><span id="role">{e(d["roles"][0])}</span><span class="caret" aria-hidden="true"></span></p>
-      <p class="lead reveal">{e(d["summary"])}</p>
-      <div class="cta reveal">
+  <section class="hero wrap">
+    <div class="hero-top reveal"><span>Portfolio &amp; Resume</span><span class="accent">{e(d["location"])} · 2026</span></div>
+    <h1 class="reveal">{e(d["displayName"])}</h1>
+    <div class="panel reveal">
+      <div class="panel-cols">{roles}</div>
+      <div class="panel-main">
+        <p class="panel-title" aria-live="polite"><span id="role">{e(d["roles"][0])}</span><span class="caret" aria-hidden="true"></span></p>
+        <div class="panel-foot">
+          <p class="panel-label"><span class="dot"></span>Open to<br>opportunities</p>
+          <p class="lead">{e(d["summary"])}</p>
+        </div>
+      </div>
+      {MARK}
+    </div>
+    <div class="hero-bottom reveal">
+      <div class="cta">
         <a class="btn" href="#projects">View projects {icon("arrow")}</a>
         <a class="btn btn-ghost" href="resume.pdf" download>{icon("download")} Resume</a>
         <a class="btn btn-ghost" href="cv.pdf" download>{icon("download")} CV</a>
       </div>
-      <div class="socials reveal">
+      <div class="socials">
         <a href="mailto:{e(d["email"])}" aria-label="Email">{icon("mail")}</a>
         <a href="{e(linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn">{icon("linkedin")}</a>
         <a href="{e(github)}" target="_blank" rel="noopener" aria-label="GitHub">{icon("github")}</a>
@@ -162,43 +180,50 @@ def build():
     </div>
   </section>
 
-  <section id="about" class="wrap stats">{stats}</section>
+  <section id="about" class="wrap section">
+    {section_head("01", "About", "In numbers")}
+    <div class="stats">{stats}</div>
+  </section>
 
   <section id="journey" class="wrap section">
-    <div class="section-head reveal"><p class="kicker">Experience &amp; Education</p><h2>Professional journey</h2></div>
-    <div class="timeline">{timeline}
+    {section_head("02", "Experience &amp; Education", "Professional journey")}
+    <div class="rows">{timeline}
     </div>
   </section>
 
   <section id="projects" class="wrap section">
-    <div class="section-head reveal"><p class="kicker">Selected work</p><h2>Projects</h2><p class="muted">Click a card to see the full details, highlights and links.</p></div>
+    {section_head("03", "Selected work", "Projects", "Click a card to see the full details, highlights and links.")}
     <div class="filters reveal" role="toolbar" aria-label="Filter projects">{filters}</div>
     <div class="cards">{cards}
     </div>
   </section>
 
   <section id="skills" class="wrap section">
-    <div class="section-head reveal"><p class="kicker">Toolbox</p><h2>Technical skills</h2></div>
+    {section_head("04", "Toolbox", "Technical skills")}
     <div class="skills">{skills}</div>
-    <div class="section-head reveal small-head"><h2>Certifications</h2></div>
+    <div class="sub-head reveal"><span class="sh-label">Certifications</span></div>
     <ul class="certs">{certs}</ul>
   </section>
 
   <section id="contact" class="wrap section">
-    <div class="contact-card reveal">
-      <p class="kicker">Get in touch</p>
+    <div class="panel contact-card reveal">
+      <div class="panel-cols"><span>05</span><span>Get in touch</span><span>{e(d["location"])}</span></div>
       <h2>Let’s build something reliable together.</h2>
-      <p class="muted">I am open to internships, full-time roles and collaborations in software engineering, QA and data.</p>
+      <div class="panel-foot">
+        <p class="panel-label">Contact</p>
+        <p class="lead">I am open to internships, full-time roles and collaborations in software engineering, QA and data.</p>
+      </div>
       <div class="cta">
-        <button class="btn" id="copy-email" data-email="{e(d["email"])}">{icon("copy")} <span>{e(d["email"])}</span></button>
+        <button class="btn btn-accent" id="copy-email" data-email="{e(d["email"])}">{icon("copy")} <span>{e(d["email"])}</span></button>
         <a class="btn btn-ghost" href="{e(linkedin)}" target="_blank" rel="noopener">{icon("linkedin")} LinkedIn</a>
         <a class="btn btn-ghost" href="{e(github)}" target="_blank" rel="noopener">{icon("github")} GitHub</a>
       </div>
+      {MARK}
     </div>
   </section>
 </main>
 
-<footer class="wrap footer"><p>&copy; 2026 {e(d["displayName"])}</p><a href="#top">Back to top</a></footer>
+<footer class="wrap footer"><p>&copy; 2026 {e(d["displayName"])}</p><p class="footer-mid">{e(d["role"])}</p><a href="#top">Back to top ↑</a></footer>
 
 <button class="to-top icon-btn" id="to-top" aria-label="Back to top">{icon("up")}</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -219,7 +244,6 @@ def build():
 
 <script>window.PORTFOLIO = {data_js};</script>
 <script>window.ICONS = {json.dumps({k: icon(k) for k in ("external", "github", "lock")})};</script>
-<script src="background.js" defer></script>
 <script src="script.js" defer></script>
 </body>
 </html>

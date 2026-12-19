@@ -170,6 +170,7 @@ html { background: var(--bg); }
 .certs li { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: flex; flex-direction: column; padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); transition: border-color .2s; }
 .certs li:hover { border-color: var(--accent); }
 .cert-name { font-weight: 600; }
+.cert-name a:hover { color: var(--accent); }
 .cert-meta { font-size: .88rem; color: var(--muted); }
 
 /* contact */

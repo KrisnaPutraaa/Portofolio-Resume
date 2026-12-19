@@ -265,6 +265,12 @@
   ],
   "certifications": [
     {
+      "name": "AI Fluency: Framework & Foundations",
+      "issuer": "Anthropic (Claude Academy)",
+      "year": "2026",
+      "url": "https://academy.claude.com/verify/945a7195b6da1e2fa602f334cf9675f5"
+    },
+    {
       "name": "IBM Big Data 101",
       "issuer": "Cognitive Class",
       "year": "2026"

@@ -105,7 +105,7 @@ def build():
         for g in d["skills"]
     )
     certs = "".join(
-        f'<li class="reveal"><span class="cert-name">{e(c["name"])}</span><span class="cert-meta">{e(c["issuer"])}{" · " + e(c["year"]) if c.get("year") else ""}</span></li>'
+        f'<li class="reveal"><span class="cert-name">{(f'<a href="{e(c["url"])}" target="_blank" rel="noopener">{e(c["name"])} ↗</a>') if c.get("url") else e(c["name"])}</span><span class="cert-meta">{e(c["issuer"])}{" · " + e(c["year"]) if c.get("year") else ""}</span></li>'
         for c in d["certifications"]
     )
     data_js = json.dumps({"projects": d["projects"], "categories": cats, "roles": d["roles"]}, ensure_ascii=False).replace("</", "<\\/")

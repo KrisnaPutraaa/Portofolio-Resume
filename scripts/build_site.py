@@ -5,6 +5,7 @@ Writes site/index.html and copies resume/resume.pdf and resume/cv.pdf into site/
 """
 import html
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -69,11 +70,31 @@ def section_head(num, label, title, note=""):
     return f"""<div class="sh reveal"><div class="sh-meta"><span class="sh-num">{num}</span><span class="sh-label">{label}</span></div><h2>{title}</h2>{note_html}</div>"""
 
 
-MARK = """<svg class="mark" viewBox="0 40 400 360" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
-  <rect x="40" y="40" width="80" height="360"/>
-  <polygon points="120,220 300,40 400,40 400,100 180,320 120,320"/>
-  <polygon points="190,250 245,195 400,350 400,400 340,400"/>
-</svg>"""
+MARKS = {
+    "code": """<svg class="mark" viewBox="0 40 400 360" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
+  <polygon points="110,100 160,100 80,220 160,340 110,340 30,220"/>
+  <polygon points="235,70 280,70 200,370 155,370"/>
+  <polygon points="275,100 325,100 405,220 325,340 275,340 355,220"/>
+</svg>""",
+    "check": """<svg class="mark" viewBox="0 40 400 360" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
+  <polygon points="40,250 110,180 195,265 400,60 400,200 195,405"/>
+  <rect x="40" y="60" width="70" height="70"/>
+</svg>""",
+    "arcs": """<svg class="mark" viewBox="0 40 400 360" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
+  <path d="M400 40a360 360 0 0 0 -360 360h80a280 280 0 0 1 280 -280z"/>
+  <path d="M400 170a230 230 0 0 0 -230 230h80a150 150 0 0 1 150 -150z"/>
+  <rect x="330" y="330" width="70" height="70"/>
+</svg>""",
+    "bars": """<svg class="mark" viewBox="0 40 400 360" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
+  <rect x="40" y="300" width="60" height="100"/>
+  <rect x="120" y="230" width="60" height="170"/>
+  <rect x="200" y="160" width="60" height="240"/>
+  <rect x="280" y="90" width="60" height="310"/>
+  <rect x="360" y="40" width="60" height="360"/>
+  <circle cx="70" cy="140" r="36"/>
+</svg>""",
+}
+MARK = MARKS[os.environ.get("MARK", "code")]
 
 
 def build():
@@ -140,7 +161,6 @@ def build():
 <div class="progress" aria-hidden="true"></div>
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="#top">{e(d["displayName"])}</a>
     <nav aria-label="Sections">
       <a href="#about"><span>01</span>About</a><a href="#journey"><span>02</span>Journey</a><a href="#projects"><span>03</span>Projects</a><a href="#skills"><span>04</span>Skills</a><a href="#contact"><span>05</span>Contact</a>
     </nav>
@@ -153,7 +173,6 @@ def build():
 
 <main id="top">
   <section class="hero wrap">
-    <div class="hero-top reveal"><span>Portfolio &amp; Resume</span><span class="accent">{e(d["location"])} · 2026</span></div>
     <h1 class="reveal">{e(d["displayName"])}</h1>
     <div class="panel reveal">
       <div class="panel-cols">{roles}</div>

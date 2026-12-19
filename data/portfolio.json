@@ -265,6 +265,12 @@
   ],
   "certifications": [
     {
+      "name": "Claude Code in Action",
+      "issuer": "Anthropic (Claude Academy)",
+      "year": "2026",
+      "url": "https://academy.claude.com/verify/0ec583389709b030d9fc739456cc940d"
+    },
+    {
       "name": "AI Fluency: Framework & Foundations",
       "issuer": "Anthropic (Claude Academy)",
       "year": "2026",

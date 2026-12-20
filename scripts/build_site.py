@@ -5,7 +5,6 @@ Writes site/index.html and copies resume/resume.pdf and resume/cv.pdf into site/
 """
 import html
 import json
-import os
 import shutil
 from pathlib import Path
 
@@ -65,36 +64,27 @@ def project_card(i, p, categories):
         </article>"""
 
 
+def split_chars(text):
+    out, n = [], 0
+    for word in text.split():
+        chars = ""
+        for ch in word:
+            chars += f'<span class="ch" style="--i:{n}">{e(ch)}</span>'
+            n += 1
+        out.append(f'<span class="word" aria-hidden="true">{chars}</span>')
+    return " ".join(out)
+
+
 def section_head(num, label, title, note=""):
     note_html = f'<p class="sh-note">{note}</p>' if note else ""
-    return f"""<div class="sh reveal"><div class="sh-meta"><span class="sh-num">{num}</span><span class="sh-label">{label}</span></div><h2>{title}</h2>{note_html}</div>"""
+    return f"""<div class="sh reveal"><div class="sh-meta"><span class="sh-num">{num}</span><span class="sh-label">{label}</span></div><h2><span class="line">{title}</span></h2>{note_html}</div>"""
 
 
-MARKS = {
-    "code": """<svg class="mark" viewBox="0 40 400 360" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
-  <polygon points="110,100 160,100 80,220 160,340 110,340 30,220"/>
-  <polygon points="235,70 280,70 200,370 155,370"/>
-  <polygon points="275,100 325,100 405,220 325,340 275,340 355,220"/>
-</svg>""",
-    "check": """<svg class="mark" viewBox="0 40 400 360" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
-  <polygon points="40,250 110,180 195,265 400,60 400,200 195,405"/>
-  <rect x="40" y="60" width="70" height="70"/>
-</svg>""",
-    "arcs": """<svg class="mark" viewBox="0 40 400 360" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
-  <path d="M400 40a360 360 0 0 0 -360 360h80a280 280 0 0 1 280 -280z"/>
-  <path d="M400 170a230 230 0 0 0 -230 230h80a150 150 0 0 1 150 -150z"/>
-  <rect x="330" y="330" width="70" height="70"/>
-</svg>""",
-    "bars": """<svg class="mark" viewBox="0 40 400 360" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
-  <rect x="40" y="300" width="60" height="100"/>
-  <rect x="120" y="230" width="60" height="170"/>
-  <rect x="200" y="160" width="60" height="240"/>
-  <rect x="280" y="90" width="60" height="310"/>
-  <rect x="360" y="40" width="60" height="360"/>
-  <circle cx="70" cy="140" r="36"/>
-</svg>""",
-}
-MARK = MARKS[os.environ.get("MARK", "code")]
+MARK = """<svg class="mark" viewBox="0 40 400 360" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
+  <path class="arc arc-1" d="M400 40a360 360 0 0 0 -360 360h80a280 280 0 0 1 280 -280z"/>
+  <path class="arc arc-2" d="M400 170a230 230 0 0 0 -230 230h80a150 150 0 0 1 150 -150z"/>
+  <rect class="arc arc-3" x="330" y="330" width="70" height="70"/>
+</svg>"""
 
 
 def build():
@@ -154,7 +144,7 @@ def build():
 <meta name="theme-color" content="#ededea">
 <link rel="preload" href="fonts/inter-tight-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script>(function(){{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}})();</script>
+<script>(function(){{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');}})();</script>
 </head>
 <body>
 <div class="grid-lines" aria-hidden="true"><div class="wrap"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -173,7 +163,7 @@ def build():
 
 <main id="top">
   <section class="hero wrap">
-    <h1 class="reveal">{e(d["displayName"])}</h1>
+    <h1 class="hero-name" aria-label="{e(d["displayName"])}">{split_chars(d["displayName"].replace(" ", ""))}</h1>
     <div class="panel reveal">
       <div class="panel-cols">{roles}</div>
       <div class="panel-main">

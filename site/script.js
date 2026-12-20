@@ -52,7 +52,7 @@
       nameEl.style.fontSize = size + 'px';
       const first = chars[0].getBoundingClientRect().left;
       const last = chars[chars.length - 1].getBoundingClientRect().right;
-      size = Math.min(size * (right - first) / Math.max(last - first, 1), 400);
+      size = Math.min(size * (right - first - 4) / Math.max(last - first, 1), 400);
     }
     nameEl.style.fontSize = size + 'px';
   };

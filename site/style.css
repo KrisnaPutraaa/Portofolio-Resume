@@ -86,10 +86,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .cta { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* Hero */
-.hero { padding-top: clamp(28px, 4vw, 56px); padding-bottom: 32px; }
+.hero { padding-top: clamp(36px, 5vw, 72px); padding-bottom: 32px; }
 .hero-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .03em; padding-bottom: 10px; }
 .accent { color: var(--accent); }
-.hero h1 { font-weight: 800; font-size: min(13vw, 186px); line-height: .86; letter-spacing: -0.035em; text-transform: uppercase; white-space: nowrap; margin-left: -0.05em; padding-bottom: clamp(20px, 3vw, 40px); }
+.hero h1 { font-weight: 700; font-size: min(13vw, 186px); line-height: .9; letter-spacing: -0.05em; white-space: nowrap; padding: .02em 0 .1em; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-bottom: clamp(20px, 3vw, 40px); }
+.hero h1 .dot-end { color: var(--accent); }
 
 .panel { position: relative; overflow: hidden; background: var(--panel); color: var(--panel-ink); padding: clamp(20px, 3vw, 36px); min-height: clamp(420px, 40vw, 540px); display: flex; flex-direction: column; isolation: isolate; }
 .panel-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; border-top: 1px solid var(--panel-line); padding-top: 8px; font-size: 12px; color: rgba(244, 244, 241, .7); position: relative; z-index: 2; }

@@ -163,7 +163,7 @@ def build():
 
 <main id="top">
   <section class="hero wrap">
-    <h1 class="hero-name" aria-label="{e(d["displayName"])}">{split_chars(d["displayName"].replace(" ", ""))}</h1>
+    <h1 class="hero-name" aria-label="{e(d["displayName"])}">{split_chars(d["displayName"])}<span class="ch dot-end" style="--i:{len(d["displayName"])}">.</span></h1>
     <div class="panel reveal">
       <div class="panel-cols">{roles}</div>
       <div class="panel-main">

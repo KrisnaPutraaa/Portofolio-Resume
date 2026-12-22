@@ -54,6 +54,31 @@
       "category": "ai"
     },
     {
+      "title": "SkillQuest",
+      "subtitle": "AI role-play practice game · hackathon team project",
+      "year": "2026",
+      "github": "https://github.com/KrisnaPutraaa/SkillQuest",
+      "description": "A web game for practising real-life skills by chatting with AI characters, such as a fake bank agent asking for your OTP, then getting a score on what you did right and missed. Being built for Forge Hacks 2026 in a team of two, where I own the backend and AI.",
+      "highlights": [
+        "6 role-play scenarios across Scam Defense and Negotiation, with technique playbooks and a debrief after every game",
+        "Hybrid scoring: rule-based instant losses, a Gemini judge whose claims must quote the player, and a final score computed in Python",
+        "FastAPI backend with interchangeable Gemini and Groq providers, retry handling and 34 pytest tests",
+        "Developed with AI coding agents, including Claude Code and OpenCode, around a shared JSON contract"
+      ],
+      "tech": [
+        "Python",
+        "FastAPI",
+        "Gemini API",
+        "Next.js",
+        "TypeScript",
+        "Tailwind",
+        "pytest"
+      ],
+      "image": "images/skillquest.jpg",
+      "imageAlt": "SkillQuest home screen with its six AI characters",
+      "category": "ai"
+    },
+    {
       "title": "Hugging Face AI Model Trends",
       "subtitle": "Time-series analysis & interactive dashboard",
       "year": "2026",
@@ -227,7 +252,8 @@
         "CNN / BiLSTM",
         "VGG16",
         "GloVe",
-        "Hugging Face"
+        "Hugging Face",
+        "Gemini API"
       ]
     },
     {
@@ -310,7 +336,7 @@
   ],
   "stats": [
     {
-      "value": "8",
+      "value": "9",
       "label": "Projects built"
     },
     {

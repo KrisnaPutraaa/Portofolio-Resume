@@ -15,6 +15,7 @@ Final-year Informatics student at Telkom University with internship experience i
 | Project | Year | Stack | Links |
 |---|---|---|---|
 | **Multimodal Cyberbullying Detection**<br>Final project · text + image deep learning | 2026 | Python, TensorFlow, Keras, GloVe, VGG16, scikit-learn, TensorFlow.js | [Demo](https://huggingface.co/spaces/Krizpakez/deteksi-cyberbullying-multimodal) · [Code](https://github.com/KrisnaPutraaa/deteksi-cyberbullying-multimodal) |
+| **SkillQuest**<br>AI role-play practice game · hackathon team project | 2026 | Python, FastAPI, Gemini API, Next.js, TypeScript, Tailwind, pytest | [Code](https://github.com/KrisnaPutraaa/SkillQuest) |
 | **Hugging Face AI Model Trends**<br>Time-series analysis & interactive dashboard | 2026 | Python, Pandas, NumPy, Jupyter, Next.js, TypeScript, Recharts | [Code](https://github.com/KrisnaPutraaa/huggingface-ai-model-trends-dashboard) |
 | **Clinic Booking & Queue System**<br>Patient queue & clinic booking web app | 2026 | Next.js, React, TypeScript, Tailwind, Supabase, PostgreSQL, Vitest | [Demo](https://antrean-dr-dhena.vercel.app) · [Code](https://github.com/KrisnaPutraaa/Sistem_Booking_PraktikDokter) |
 | **Crypto RSI Heatmap**<br>Real-time market analysis platform | 2026 | Python, FastAPI, React, TypeScript, Tailwind, Gemini |  |

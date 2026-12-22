@@ -17,6 +17,16 @@
   ],
   "experience": [
     {
+      "role": "Backend & AI Developer (Hackathon)",
+      "company": "Forge Hacks 2026 · Team SkillQuest",
+      "period": "Dec 2026 – Present",
+      "points": [
+        "Building SkillQuest, an AI role-play game, in a two-person team, responsible for the FastAPI backend, prompts and scoring.",
+        "Tested the AI judge against real Gemini responses with scripted strong, average and failing players across all 6 scenarios.",
+        "Reviewed a teammate’s game content and win rules, then fixed the gaps with new automated tests."
+      ]
+    },
+    {
       "role": "Service Quality Assurance Intern",
       "company": "Telkomsel",
       "period": "2025",

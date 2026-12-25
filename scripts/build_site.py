@@ -41,50 +41,35 @@ def initials(title):
     return "".join(w[0] for w in words[:2]).upper()
 
 
-def project_card(i, p, categories):
+def media(p):
     if p.get("image"):
-        media = f'<img src="{e(p["image"])}" alt="{e(p.get("imageAlt", p["title"]))}" loading="lazy">'
-    else:
-        media = f'<div class="placeholder" aria-hidden="true"><span>{e(p.get("mark") or initials(p["title"]))}</span></div>'
-    tags = "".join(f"<li>{e(t)}</li>" for t in p.get("tech", [])[:4])
-    more = len(p.get("tech", [])) - 4
-    if more > 0:
-        tags += f'<li class="more">+{more}</li>'
+        return f'<img src="{e(p["image"])}" alt="{e(p.get("imageAlt", p["title"]))}" loading="lazy">'
+    return f'<div class="placeholder" aria-hidden="true"><span>{e(p.get("mark") or initials(p["title"]))}</span></div>'
+
+
+def wall_item(i, p):
     return f"""
-        <article class="card reveal" data-category="{e(p["category"])}" data-index="{i}" tabindex="0" role="button" aria-label="Open details for {e(p["title"])}">
-          <div class="card-top"><span class="num">{i + 1:02d}</span><span class="badge">{e(categories[p["category"]])}</span><span class="year">{e(p["year"])}</span></div>
-          <div class="media">{media}</div>
-          <div class="card-body">
-            <h3>{e(p["title"])}</h3>
-            <p class="subtitle">{e(p["subtitle"])}</p>
-            <p class="desc">{e(p["description"])}</p>
-            <ul class="tags">{tags}</ul>
-            <span class="more-link">View details {icon("arrow")}</span>
-          </div>
-        </article>"""
+      <button class="wall-item" type="button" data-index="{i}" aria-label="Open details for {e(p["title"])}">
+        {media(p)}
+        <span class="wall-cap">{e(p["title"])}</span>
+      </button>"""
 
 
-def split_chars(text):
-    out, n = [], 0
-    for word in text.split():
-        chars = ""
-        for ch in word:
-            chars += f'<span class="ch" style="--i:{n}">{e(ch)}</span>'
-            n += 1
-        out.append(f'<span class="word" aria-hidden="true">{chars}</span>')
-    return " ".join(out)
+def project_row(i, p, categories):
+    return f"""
+      <li class="work" data-category="{e(p["category"])}">
+        <button type="button" data-index="{i}">
+          <span class="work-title">{e(p["title"])}</span>
+          <span class="work-sub">{e(p["subtitle"])}</span>
+          <span class="work-cat">{e(categories[p["category"]])}</span>
+          <span class="work-year">{e(p["year"])}</span>
+        </button>
+      </li>"""
 
 
-def section_head(num, label, title, note=""):
-    note_html = f'<p class="sh-note">{note}</p>' if note else ""
-    return f"""<div class="sh reveal"><div class="sh-meta"><span class="sh-num">{num}</span><span class="sh-label">{label}</span></div><h2><span class="line">{title}</span></h2>{note_html}</div>"""
-
-
-MARK = """<svg class="mark" viewBox="0 40 400 360" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
-  <path class="arc arc-1" d="M400 40a360 360 0 0 0 -360 360h80a280 280 0 0 1 280 -280z"/>
-  <path class="arc arc-2" d="M400 170a230 230 0 0 0 -230 230h80a150 150 0 0 1 150 -150z"/>
-  <rect class="arc arc-3" x="330" y="330" width="70" height="70"/>
-</svg>"""
+def big_name(text):
+    """The display name, one span per word so it can stack on phones."""
+    return " ".join(f"<span>{e(w)}</span>" for w in text.split())
 
 
 def build():
@@ -93,44 +78,37 @@ def build():
     linkedin, github = d["links"]["linkedin"], d["links"]["github"]
 
     stats = "".join(
-        f'<div class="stat reveal"><span class="stat-i">{i + 1:02d}</span><strong data-count="{e(s["value"])}">{e(s["value"])}</strong><span class="stat-l">{e(s["label"])}</span></div>'
-        for i, s in enumerate(d["stats"])
+        f'<div class="stat"><dd data-count="{e(x["value"])}">{e(x["value"])}</dd><dt>{e(x["label"])}</dt></div>' for x in d["stats"]
     )
+    journey = [(x["period"], x["role"], x["company"], x["points"]) for x in d["experience"]]
+    journey += [(x["period"], x["school"], x["degree"], []) for x in d["education"]]
     timeline = "".join(
         f"""
-        <div class="row reveal">
-          <span class="row-period">{e(x["period"])}</span>
-          <div class="row-main"><h3>{e(x["role"])}</h3><p class="org">{e(x["company"])}</p></div>
-          <ul class="row-points">{"".join(f"<li>{e(pt)}</li>" for pt in x["points"])}</ul>
-        </div>"""
-        for x in d["experience"]
+      <li class="row">
+        <p class="row-period">{e(period)}</p>
+        <div class="row-main"><h3>{e(title)}</h3><p>{e(org)}</p></div>
+        {"<ul class='row-points'>" + "".join(f"<li>{e(pt)}</li>" for pt in points) + "</ul>" if points else ""}
+      </li>"""
+        for period, title, org, points in journey
     )
-    for x in d["education"]:
-        timeline += f"""
-        <div class="row reveal">
-          <span class="row-period">{e(x["period"])}</span>
-          <div class="row-main"><h3>{e(x["school"])}</h3><p class="org">{e(x["degree"])}</p></div>
-          <p class="row-points row-tag">Education</p>
-        </div>"""
-    used = []
-    for p in d["projects"]:
-        if p["category"] not in used:
-            used.append(p["category"])
-    filters = '<button class="chip active" data-filter="all">All <span>' + str(len(d["projects"])) + "</span></button>" + "".join(
-        f'<button class="chip" data-filter="{e(c)}">{e(cats[c])} <span>{sum(1 for p in d["projects"] if p["category"] == c)}</span></button>'
+    used = list(dict.fromkeys(p["category"] for p in d["projects"]))
+    filters = f'<button class="chip active" type="button" aria-pressed="true" data-filter="all">All <sup>{len(d["projects"])}</sup></button>' + "".join(
+        f'<button class="chip" type="button" aria-pressed="false" data-filter="{e(c)}">{e(cats[c])} <sup>{sum(p["category"] == c for p in d["projects"])}</sup></button>'
         for c in used
     )
-    cards = "".join(project_card(i, p, cats) for i, p in enumerate(d["projects"]))
+    wall = "".join([wall_item(i, p) for i, p in enumerate(d["projects"]) if p.get("image")][:4])
+    works = "".join(project_row(i, p, cats) for i, p in enumerate(d["projects"]))
     skills = "".join(
-        f'<div class="skill-group reveal"><h3><span>{i + 1:02d}</span>{e(g["name"])}</h3><ul>{"".join(f"<li>{e(s)}</li>" for s in g["items"])}</ul></div>'
-        for i, g in enumerate(d["skills"])
+        f'<div class="skill"><dt>{e(g["name"])}</dt><dd>{"".join(f"<span>{e(x)}</span>" for x in g["items"])}</dd></div>' for g in d["skills"]
     )
     certs = "".join(
-        f'<li class="reveal"><span class="cert-i">{i + 1:02d}</span><span class="cert-name">{(f'<a href="{e(c["url"])}" target="_blank" rel="noopener">{e(c["name"])} ↗</a>') if c.get("url") else e(c["name"])}</span><span class="cert-meta">{e(c["issuer"])}</span><span class="cert-year">{e(c.get("year", "—"))}</span></li>'
-        for i, c in enumerate(d["certifications"])
+        f'<li><span class="cert-name">{(f'<a href="{e(c["url"])}" target="_blank" rel="noopener">{e(c["name"])} {icon("external")}</a>') if c.get("url") else e(c["name"])}</span><span>{e(c["issuer"])}</span><span class="cert-year">{e(c.get("year", ""))}</span></li>'
+        for c in d["certifications"]
     )
-    roles = "".join(f"<span>{e(r)}</span>" for r in d["roles"])
-    data_js = json.dumps({"projects": d["projects"], "categories": cats, "roles": d["roles"]}, ensure_ascii=False).replace("</", "<\\/")
+    words = " ".join(f"<span>{e(w)}</span>" for w in d["summary"].split())
+    name = big_name(d["displayName"])
+    feature_i, feature = next((i, p) for i, p in enumerate(d["projects"]) if p.get("image"))
+    data_js = json.dumps({"projects": d["projects"], "categories": cats}, ensure_ascii=False).replace("</", "<\\/")
 
     page = f"""<!DOCTYPE html>
 <html lang="en">
@@ -141,107 +119,94 @@ def build():
 <meta name="description" content="{e(d["name"])}, {e(d["role"])}. Portfolio, projects, resume and CV.">
 <meta property="og:title" content="{e(d["displayName"])} | Portfolio &amp; Resume">
 <meta property="og:description" content="{e(d["role"])}. Projects in AI, data and full-stack web development.">
-<meta name="theme-color" content="#ededea">
-<link rel="preload" href="fonts/inter-tight-800.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#a3a3a2">
+<link rel="preload" href="fonts/inter-tight-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="images/k-puffer.webp" as="image">
 <link rel="stylesheet" href="style.css">
-<script>(function(){{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');}})();</script>
+<script>document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
 </head>
 <body>
-<div class="grid-lines" aria-hidden="true"><div class="wrap"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#about">Skip to content</a>
 <header class="nav">
-  <div class="wrap nav-inner">
-    <nav aria-label="Sections">
-      <a href="#about"><span>01</span>About</a><a href="#journey"><span>02</span>Journey</a><a href="#projects"><span>03</span>Projects</a><a href="#skills"><span>04</span>Skills</a><a href="#contact"><span>05</span>Contact</a>
-    </nav>
-    <div class="nav-actions">
-      <button class="icon-btn" id="theme" aria-label="Toggle dark mode">{icon("moon", "ic moon")}{icon("sun", "ic sun")}</button>
-      <a class="btn btn-small" href="resume.pdf" download>Resume</a>
-    </div>
+  <a class="brand" href="#top">kzzprojects</a>
+  <nav aria-label="Sections">
+    <a href="#about">About</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch between dark and light">{icon("moon", "ic moon")}{icon("sun", "ic sun")}</button>
+    <a class="nav-cv" href="resume.pdf" download>Resume</a>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero wrap">
-    <h1 class="hero-name" aria-label="{e(d["displayName"])}">{split_chars(d["displayName"])}<span class="ch dot-end" style="--i:{len(d["displayName"])}">.</span></h1>
-    <div class="panel reveal">
-      <div class="panel-cols">{roles}</div>
-      <div class="panel-main">
-        <p class="panel-title" aria-live="polite"><span id="role">{e(d["roles"][0])}</span><span class="caret" aria-hidden="true"></span></p>
-        <div class="panel-foot">
-          <p class="panel-label"><span class="dot"></span>Open to<br>opportunities</p>
-          <p class="lead">{e(d["summary"])}</p>
+  <section class="hero" aria-label="Introduction">
+    <h1 class="name name-back" aria-label="{e(d["displayName"])}">{name}</h1>
+    <div class="object" aria-hidden="true"></div>
+    <div class="name-mask" aria-hidden="true"><p class="name name-front">{name}</p></div>
+    <div class="hero-foot">
+      <div class="hero-intro">
+        <p>{e(d["role"])}<br>Based in {e(d["location"])}, open to opportunities</p>
+        <div class="cta">
+          <a class="btn" href="#projects">View projects</a>
+          <a class="text-link" href="cv.pdf" download>Download CV</a>
         </div>
       </div>
-      {MARK}
-    </div>
-    <div class="hero-bottom reveal">
-      <div class="cta">
-        <a class="btn" href="#projects">View projects {icon("arrow")}</a>
-        <a class="btn btn-ghost" href="resume.pdf" download>{icon("download")} Resume</a>
-        <a class="btn btn-ghost" href="cv.pdf" download>{icon("download")} CV</a>
-      </div>
-      <div class="socials">
-        <a href="mailto:{e(d["email"])}" aria-label="Email">{icon("mail")}</a>
-        <a href="{e(linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn">{icon("linkedin")}</a>
-        <a href="{e(github)}" target="_blank" rel="noopener" aria-label="GitHub">{icon("github")}</a>
-      </div>
+      <button class="hero-feature" type="button" data-index="{feature_i}" aria-label="Open details for {e(feature["title"])}">
+        <span>Featured<br>{e(feature["title"])}</span>
+        <img src="{e(feature["image"])}" alt="" width="1060" height="596">
+      </button>
     </div>
   </section>
 
-  <section id="about" class="wrap section">
-    {section_head("01", "About", "In numbers")}
-    <div class="stats">{stats}</div>
+  <section id="about" class="section about">
+    <h2 class="statement">I build software, then test it until it holds.</h2>
+    <p class="summary">{words}</p>
+    <dl class="stats">{stats}</dl>
   </section>
 
-  <section id="journey" class="wrap section">
-    {section_head("02", "Experience &amp; Education", "Professional journey")}
-    <div class="rows">{timeline}
+  <section id="projects" class="section projects">
+    <div class="wall">{wall}
     </div>
+    <div class="head"><h2>Projects</h2><div class="filters" role="group" aria-label="Filter projects">{filters}</div></div>
+    <ul class="works">{works}
+    </ul>
   </section>
 
-  <section id="projects" class="wrap section">
-    {section_head("03", "Selected work", "Projects", "Click a card to see the full details, highlights and links.")}
-    <div class="filters reveal" role="toolbar" aria-label="Filter projects">{filters}</div>
-    <div class="cards">{cards}
-    </div>
+  <section id="journey" class="section">
+    <div class="head"><h2>Journey</h2></div>
+    <ol class="rows">{timeline}
+    </ol>
   </section>
 
-  <section id="skills" class="wrap section">
-    {section_head("04", "Toolbox", "Technical skills")}
-    <div class="skills">{skills}</div>
-    <div class="sub-head reveal"><span class="sh-label">Certifications</span></div>
+  <section id="skills" class="section">
+    <div class="head"><h2>Skills</h2></div>
+    <dl class="skills">{skills}</dl>
+    <h3 class="sub">Certifications</h3>
     <ul class="certs">{certs}</ul>
   </section>
 
-  <section id="contact" class="wrap section">
-    <div class="panel contact-card reveal">
-      <div class="panel-cols"><span>05</span><span>Get in touch</span><span>{e(d["location"])}</span></div>
-      <h2>Let’s build something reliable together.</h2>
-      <div class="panel-foot">
-        <p class="panel-label">Contact</p>
-        <p class="lead">I am open to internships, full-time roles and collaborations in software engineering, QA and data.</p>
-      </div>
+  <section id="contact" class="contact">
+    <h2>Let’s build something reliable together.</h2>
+    <div class="contact-foot">
+      <p>I am open to internships, full-time roles and collaborations in software engineering, QA and data.</p>
       <div class="cta">
-        <button class="btn btn-accent" id="copy-email" data-email="{e(d["email"])}">{icon("copy")} <span>{e(d["email"])}</span></button>
-        <a class="btn btn-ghost" href="{e(linkedin)}" target="_blank" rel="noopener">{icon("linkedin")} LinkedIn</a>
-        <a class="btn btn-ghost" href="{e(github)}" target="_blank" rel="noopener">{icon("github")} GitHub</a>
+        <button class="btn" id="copy-email" type="button" data-email="{e(d["email"])}">{icon("copy")} <span>{e(d["email"])}</span></button>
+        <a class="text-link" href="{e(linkedin)}" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="text-link" href="{e(github)}" target="_blank" rel="noopener">GitHub</a>
+        <a class="text-link" href="resume.pdf" download>Resume</a>
       </div>
-      {MARK}
     </div>
   </section>
 </main>
 
-<footer class="wrap footer"><p>&copy; 2026 {e(d["displayName"])}</p><p class="footer-mid">{e(d["role"])}</p><a href="#top">Back to top ↑</a></footer>
-
-<button class="to-top icon-btn" id="to-top" aria-label="Back to top">{icon("up")}</button>
+<footer class="footer"><p>&copy; 2026 {e(d["displayName"])}</p><a href="#top">Back to top</a></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <dialog id="modal" aria-labelledby="m-title">
   <button class="icon-btn m-close" id="m-close" aria-label="Close">{icon("close")}</button>
   <div class="m-media" id="m-media"></div>
   <div class="m-body">
-    <p class="kicker" id="m-cat"></p>
+    <p class="m-cat" id="m-cat"></p>
     <h3 id="m-title"></h3>
     <p class="subtitle" id="m-sub"></p>
     <p id="m-desc"></p>

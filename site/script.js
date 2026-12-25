@@ -1,5 +1,5 @@
 (function () {
-  const data = window.PORTFOLIO || { projects: [], categories: {}, roles: [] };
+  const data = window.PORTFOLIO || { projects: [], categories: {} };
   const icons = window.ICONS || {};
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, el = document) => el.querySelector(s);
@@ -12,120 +12,44 @@
     localStorage.setItem('theme', next);
   });
 
-  // Scroll progress, sticky nav border, back-to-top
-  const progress = $('.progress');
+  // The bar sits clear over the hero, then turns solid
   const nav = $('.nav');
-  const toTop = $('#to-top');
+  const hero = $('.hero');
+  const words = $$('.summary span');
   const onScroll = () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-    nav.classList.toggle('scrolled', scrollY > 8);
-    toTop.classList.toggle('show', scrollY > 600);
-    if (scrollY < innerHeight * 0.5) $$('.nav nav a').forEach((a) => a.classList.remove('active'));
+    nav.classList.toggle('solid', scrollY > hero.offsetHeight - 64);
+    if (reduceMotion) return;
+    // The object drifts up slightly slower than the page
+    if (scrollY < innerHeight) hero.style.setProperty('--my', (scrollY * 0.12).toFixed(1) + 'px');
+    // Summary lights up word by word as it crosses the screen
+    const line = innerHeight * 0.72;
+    words.forEach((w) => w.classList.toggle('on', w.getBoundingClientRect().top < line));
   };
   addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
   onScroll();
-  toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+
+  // The object leans a little toward the pointer
+  if (!reduceMotion && matchMedia('(hover: hover)').matches) {
+    let target = 0, x = 0, running = false;
+    const tick = () => {
+      x += (target - x) * 0.07;
+      hero.style.setProperty('--mx', x.toFixed(1) + 'px');
+      if (Math.abs(target - x) > 0.2) requestAnimationFrame(tick); else running = false;
+    };
+    hero.addEventListener('pointermove', (ev) => {
+      target = (ev.clientX / innerWidth - 0.5) * 44;
+      if (!running) { running = true; requestAnimationFrame(tick); }
+    });
+  }
 
   // Active nav link
   const links = $$('.nav nav a');
-  const sections = links.map((a) => $(a.getAttribute('href'))).filter(Boolean);
-  const spy = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (en.isIntersecting) {
-        links.forEach((a) => a.classList.toggle('active', scrollY > innerHeight * 0.5 && a.getAttribute('href') === '#' + en.target.id));
-      }
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  sections.forEach((s) => spy.observe(s));
-
-  // Fit the one-word name to the full width of the grid
-  const nameEl = $('.hero-name');
-  const fitName = () => {
-    if (!nameEl) return;
-    const chars = $$('.ch', nameEl);
-    if (!chars.length) return;
-    const box = nameEl.parentElement.getBoundingClientRect();
-    const right = box.right - parseFloat(getComputedStyle(nameEl.parentElement).paddingRight);
-    let size = 100;
-    for (let pass = 0; pass < 3; pass++) {
-      nameEl.style.fontSize = size + 'px';
-      const first = chars[0].getBoundingClientRect().left;
-      const last = chars[chars.length - 1].getBoundingClientRect().right;
-      size = Math.min(size * (right - first - 4) / Math.max(last - first, 1), 400);
-    }
-    nameEl.style.fontSize = size + 'px';
-  };
-  fitName();
-  addEventListener('resize', fitName);
-  if (document.fonts) document.fonts.ready.then(fitName);
-
-  // Reveal on scroll (staggered)
-  const reveal = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      const siblings = Array.from(en.target.parentElement.children).filter((c) => c.classList.contains('reveal'));
-      const idx = siblings.filter((c) => !c.classList.contains('in')).indexOf(en.target);
-      en.target.style.transitionDelay = Math.max(0, Math.min(idx, 5)) * 90 + 'ms';
-      en.target.classList.add('in');
-      if (en.target.classList.contains('panel')) setTimeout(() => en.target.classList.add('settled'), 3200);
-      reveal.unobserve(en.target);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  $$('.reveal').forEach((el) => reveal.observe(el));
-
-  // Scroll-linked motion, eased toward its target every frame for a soft, weighted feel
-  if (!reduceMotion) {
-    const root = document.documentElement;
-    const panels = $$('.panel');
-    const state = { name: 0, title: 0, spins: panels.map(() => 0) };
-    let running = false;
-    const targets = () => {
-      const y = scrollY;
-      const spins = panels.map((pn) => {
-        const r = pn.getBoundingClientRect();
-        const prog = (innerHeight - r.top) / (innerHeight + r.height);
-        return (Math.min(Math.max(prog, 0), 1) - 0.5) * 36;
-      });
-      return { name: Math.min(y, innerHeight) * 0.22, title: Math.min(y, innerHeight) * -0.08, spins };
-    };
-    const tick = () => {
-      const t = targets();
-      const k = 0.09;
-      state.name += (t.name - state.name) * k;
-      state.title += (t.title - state.title) * k;
-      let moving = Math.abs(t.name - state.name) > 0.05 || Math.abs(t.title - state.title) > 0.05;
-      panels.forEach((pn, i) => {
-        state.spins[i] += (t.spins[i] - state.spins[i]) * k;
-        if (Math.abs(t.spins[i] - state.spins[i]) > 0.01) moving = true;
-        pn.style.setProperty('--spin', state.spins[i].toFixed(2) + 'deg');
-      });
-      root.style.setProperty('--name-y', state.name.toFixed(2) + 'px');
-      root.style.setProperty('--title-y', state.title.toFixed(2) + 'px');
-      if (moving) requestAnimationFrame(tick); else running = false;
-    };
-    const kick = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
-    addEventListener('scroll', kick, { passive: true });
-    addEventListener('resize', kick);
-    kick();
-  }
-
-  // Typing role rotator
-  const roleEl = $('#role');
-  if (roleEl && data.roles.length > 1 && !reduceMotion) {
-    let i = 0;
-    const type = (text, n = 0) => {
-      roleEl.textContent = text.slice(0, n);
-      if (n < text.length) setTimeout(() => type(text, n + 1), 55);
-      else setTimeout(erase, 2200);
-    };
-    const erase = () => {
-      const t = roleEl.textContent;
-      if (t.length) { roleEl.textContent = t.slice(0, -1); setTimeout(erase, 28); }
-      else { i = (i + 1) % data.roles.length; type(data.roles[i]); }
-    };
-    setTimeout(erase, 2200);
-  }
+  const spy = new IntersectionObserver((entries) => entries.forEach((en) => {
+    const link = links.find((a) => a.getAttribute('href') === '#' + en.target.id);
+    link.classList.toggle('active', en.isIntersecting);
+  }), { rootMargin: '-45% 0px -54% 0px' });
+  links.forEach((a) => spy.observe($(a.getAttribute('href'))));
 
   // Count-up stats
   const counters = new IntersectionObserver((entries) => {
@@ -151,13 +75,12 @@
 
   // Project filters
   $$('.chip').forEach((chip) => chip.addEventListener('click', () => {
-    $$('.chip').forEach((c) => c.classList.toggle('active', c === chip));
-    const f = chip.dataset.filter;
-    $$('.card').forEach((card) => {
-      const show = f === 'all' || card.dataset.category === f;
-      card.classList.toggle('hide', !show);
-      if (show) { card.classList.remove('in'); requestAnimationFrame(() => card.classList.add('in')); }
+    $$('.chip').forEach((c) => {
+      c.classList.toggle('active', c === chip);
+      c.setAttribute('aria-pressed', c === chip);
     });
+    const f = chip.dataset.filter;
+    $$('.work').forEach((w) => { w.hidden = f !== 'all' && w.dataset.category !== f; });
   }));
 
   // Project modal
@@ -184,12 +107,7 @@
     modal.showModal();
     modal.scrollTop = 0;
   };
-  $$('.card').forEach((card) => {
-    card.addEventListener('click', () => open(+card.dataset.index));
-    card.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(+card.dataset.index); }
-    });
-  });
+  $$('[data-index]').forEach((el) => el.addEventListener('click', () => open(+el.dataset.index)));
   $('#m-close').addEventListener('click', () => modal.close());
   modal.addEventListener('click', (ev) => { if (ev.target === modal) modal.close(); });
 

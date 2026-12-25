@@ -2,7 +2,7 @@
 
 **Full-Stack Developer & QA Engineer** · Indonesia
 
-🌐 **Website:** https://krisnaputraaa.github.io/Portofolio-Resume/  
+🌐 **Website:** https://kzzprojects.web.id  
 📄 **Resume (1 page):** [resume/resume.pdf](resume/resume.pdf)  
 📑 **Curriculum Vitae (detailed):** [resume/cv.pdf](resume/cv.pdf)
 
@@ -38,13 +38,13 @@ site/images/              Project screenshots (set "image" in the data)
 resume/resume.html        Resume source (concise, one A4 page)
 resume/cv.html            CV source (detailed, two A4 pages)
 resume/*.pdf              Rendered PDFs, also served by the website
-.github/workflows/        Builds and deploys the website to GitHub Pages
+vercel.json               Vercel build settings
 ```
 
 ## Updating the website
 
 1. Edit `data/portfolio.json` (and `resume/resume.html` / `resume/cv.html` if the documents should change).
-2. Push to `main`. GitHub Actions rebuilds the site and deploys it to GitHub Pages automatically.
+2. Push to `main`. Vercel rebuilds the site and deploys it automatically.
 
 Preview locally with `python scripts/build_site.py`, then open `site/index.html`.
 

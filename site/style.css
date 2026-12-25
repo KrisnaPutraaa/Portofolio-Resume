@@ -42,10 +42,9 @@ h1, h2, h3 { font-weight: 700; }
 .skip:focus { top: 12px; }
 
 /* Nav: clear over the hero, solid after it */
-.nav { position: fixed; inset: 0 0 auto; z-index: 50; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 64px; padding: 0 var(--pad); font-size: 14px; font-weight: 500; color: #111; transition: background .25s, color .25s; }
+.nav { position: fixed; inset: 0 0 auto; z-index: 50; display: grid; grid-template-columns: 1fr auto; align-items: center; height: 64px; padding: 0 var(--pad); font-size: 14px; font-weight: 500; color: #111; transition: background .25s, color .25s; }
 .nav.solid { background: var(--bg); color: var(--ink); }
-.brand { font-weight: 700; font-size: 16px; letter-spacing: -.02em; }
-.nav nav { display: flex; gap: 8px; }
+.nav nav { display: flex; gap: 8px; margin-left: -12px; }
 .nav nav a { position: relative; padding: 6px 12px; }
 .nav nav a::before, .nav nav a::after { content: ""; position: absolute; top: 4px; bottom: 4px; width: 5px; border: 1px solid currentColor; opacity: 0; transition: opacity .2s, transform .3s var(--ease); }
 .nav nav a::before { left: 0; border-right: 0; transform: translateX(5px); }
@@ -63,14 +62,14 @@ h1, h2, h3 { font-weight: 700; }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
 
 /* Hero. The name is drawn twice: grey behind the object, white where it crosses the object. */
-.hero { --obj: min(84svh, 62vw); --at: calc(50% + var(--mx, 0px)) calc(54% + var(--my, 0px)); position: relative; height: 100svh; min-height: 560px; overflow: hidden; color: #111;
+.hero { --img: url("images/kzz-wide.webp"); --w: min(76vw, 138svh); --size: var(--w) auto; --at: calc(50% + var(--mx, 0px)) calc(45% + var(--my, 0px)); position: relative; height: 100svh; min-height: 560px; overflow: hidden; color: #111;
   background: radial-gradient(90% 34% at 50% 100%, #c9c9c7 0, transparent 100%), radial-gradient(70% 80% at 50% 42%, #b9b9b8 0, transparent 100%), linear-gradient(#8f8f8e 0, #a3a3a2 76%, #8b8b8a 86%, #9b9b9a 100%); }
 .name { position: absolute; left: 0; right: 0; top: 47%; transform: translateY(-50%); text-align: center; font-weight: 700; font-size: 15.1vw; line-height: .8; letter-spacing: -.05em; text-transform: uppercase; white-space: nowrap; }
 .name-back { color: #4b4b4b; }
 .object, .name-mask { position: absolute; inset: 0; pointer-events: none; }
-.object { background: url("images/k-puffer.webp") var(--at) / auto var(--obj) no-repeat; }
-.object::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: 1%; width: calc(var(--obj) * .8); height: 9%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(0, 0, 0, .5), transparent); }
-.name-mask { -webkit-mask: url("images/k-puffer.webp") var(--at) / auto var(--obj) no-repeat; mask: url("images/k-puffer.webp") var(--at) / auto var(--obj) no-repeat; }
+.object { background: var(--img) var(--at) / var(--size) no-repeat; }
+.object::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: 13%; width: var(--w); height: 9%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(0, 0, 0, .5), transparent); }
+.name-mask { -webkit-mask: var(--img) var(--at) / var(--size) no-repeat; mask: var(--img) var(--at) / var(--size) no-repeat; }
 .name-front { color: #fff; }
 .hero-foot { position: absolute; left: var(--pad); right: var(--pad); bottom: var(--pad); display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; font-size: 15px; font-weight: 500; line-height: 1.35; }
 .hero-intro .cta { margin-top: 16px; }
@@ -185,12 +184,12 @@ dialog::backdrop { background: rgba(0, 0, 0, .78); }
   .row, .skill { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
-  .nav { grid-template-columns: 1fr auto; }
+  .nav { grid-template-columns: 1fr; }
   .nav nav { display: none; }
-  .hero { --obj: min(58svh, 112vw); --at: calc(50% + var(--mx, 0px)) calc(40% + var(--my, 0px)); }
-  .name { top: 40%; font-size: 26.5vw; line-height: .86; }
+  .hero { --img: url("images/kzz-tall.webp"); --w: 60vw; --size: auto 68svh; --at: calc(50% + var(--mx, 0px)) calc(36% + var(--my, 0px)); }
+  .name { top: 44%; font-size: 26.5vw; line-height: .86; }
   .name span { display: block; }
-  .object::before { bottom: 24%; height: 6%; }
+  .object::before { bottom: 15%; height: 5%; }
   .hero-feature { display: none; }
   /* Flat, swipeable strip instead of the curved wall */
   .wall { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--pad); scroll-padding: var(--pad); perspective: none; scrollbar-width: none; }

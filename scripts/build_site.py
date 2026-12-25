@@ -121,14 +121,14 @@ def build():
 <meta property="og:description" content="{e(d["role"])}. Projects in AI, data and full-stack web development.">
 <meta name="theme-color" content="#a3a3a2">
 <link rel="preload" href="fonts/inter-tight-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="images/k-puffer.webp" as="image">
+<link rel="preload" href="images/kzz-wide.webp" as="image" media="(min-width: 761px)">
+<link rel="preload" href="images/kzz-tall.webp" as="image" media="(max-width: 760px)">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
 <header class="nav">
-  <a class="brand" href="#top">kzzprojects</a>
   <nav aria-label="Sections">
     <a href="#about">About</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
   </nav>

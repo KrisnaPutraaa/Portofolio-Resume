@@ -103,7 +103,7 @@ def build():
           <div class="row-main"><h3>{e(x["role"])}</h3><p class="org">{e(x["company"])}</p></div>
           <ul class="row-points">{"".join(f"<li>{e(pt)}</li>" for pt in x["points"])}</ul>
         </div>"""
-        for x in d["experience"]
+        for x in d["experience"] + d["organizations"]
     )
     for x in d["education"]:
         timeline += f"""

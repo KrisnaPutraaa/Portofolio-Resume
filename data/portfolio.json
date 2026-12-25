@@ -37,6 +37,17 @@
       ]
     }
   ],
+  "organizations": [
+    {
+      "role": "Public Relations",
+      "company": "IMA SEC Telkom University · Student organization",
+      "period": "2023 – Mid 2024",
+      "points": [
+        "Committee member, Benchmark 2023 YEC UB.",
+        "Logistics committee, Marketing Goes to Campus (MGTC) XI: “Building Brand Recognition for New Brand”."
+      ]
+    }
+  ],
   "projects": [
     {
       "title": "Multimodal Cyberbullying Detection",

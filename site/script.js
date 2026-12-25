@@ -1,5 +1,5 @@
 (function () {
-  const data = window.PORTFOLIO || { projects: [], categories: {}, roles: [] };
+  const data = window.PORTFOLIO || { projects: [], categories: {} };
   const icons = window.ICONS || {};
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, el = document) => el.querySelector(s);
@@ -12,120 +12,172 @@
     localStorage.setItem('theme', next);
   });
 
-  // Scroll progress, sticky nav border, back-to-top
-  const progress = $('.progress');
+  // The bar sits clear at the top, then turns solid before the letters slide under it
   const nav = $('.nav');
-  const toTop = $('#to-top');
+  const hero = $('.hero');
+  const words = $$('.summary span');
   const onScroll = () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-    nav.classList.toggle('scrolled', scrollY > 8);
-    toTop.classList.toggle('show', scrollY > 600);
-    if (scrollY < innerHeight * 0.5) $$('.nav nav a').forEach((a) => a.classList.remove('active'));
+    nav.classList.toggle('solid', scrollY > 40);
+    if (reduceMotion) return;
+    // Summary lights up word by word as it crosses the screen
+    const line = innerHeight * 0.72;
+    words.forEach((w) => w.classList.toggle('on', w.getBoundingClientRect().top < line));
   };
   addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
   onScroll();
-  toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+
+  // Hero letters: pre-rendered frames on a canvas. They inflate on load, turn with the
+  // pointer (or sway on touch screens), and lose air on press and as the page scrolls away.
+  const TURN = 31; // frames 0-30 turn from left to right, 15 faces front
+  const FRONT = 15;
+  const AIR = [0.4, 0.48, 0.56, 0.64, 0.72, 0.79, 0.86, 0.92, 0.96, 1.05, 1.1]; // frames 31-41
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  const startLetters = () => {
+    const stage = $('.stage');
+    const shade = $('.stage-shadow');
+    const ctx = stage.getContext('2d');
+    const sctx = shade.getContext('2d');
+    const back = $('.name-back');
+    const phone = matchMedia('(max-width: 760px)');
+    let frames = [], set = 0, glyphs = [], font = '', box = null, drawn = '';
+    let turn = FRONT, air = AIR[0], speed = 0, pointer = null, pressed = false, live = false, running = false;
+
+    const load = (dir, i) => {
+      const img = new Image();
+      img.src = `images/kzz/${dir}-${String(i).padStart(2, '0')}.webp`;
+      return img.decode().then(() => img);
+    };
+
+    // Read each glyph's place from the real heading so the white copy lands exactly on it
+    const measure = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const r = hero.getBoundingClientRect();
+      const css = getComputedStyle(back);
+      stage.width = Math.round(r.width * dpr);
+      stage.height = Math.round(r.height * dpr);
+      shade.width = Math.round(shade.offsetWidth / 4);
+      shade.height = Math.round(shade.offsetHeight / 4);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
+      ctx.font = font;
+      const ascent = ctx.measureText('K').fontBoundingBoxAscent;
+      glyphs = [];
+      const walk = document.createTreeWalker(back, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      while (walk.nextNode()) {
+        const text = walk.currentNode.data;
+        for (let i = 0; i < text.length; i++) {
+          if (!text[i].trim()) continue;
+          range.setStart(walk.currentNode, i);
+          range.setEnd(walk.currentNode, i + 1);
+          const g = range.getBoundingClientRect();
+          glyphs.push([text[i].toUpperCase(), g.left - r.left, g.top - r.top + ascent]);
+        }
+      }
+      box = { w: r.width, h: r.height, lw: shade.offsetWidth, y: parseFloat(getComputedStyle(hero).getPropertyValue('--y')) / 100 };
+      drawn = '';
+    };
+
+    const nearest = (i, from, to) => {
+      for (let d = 0; d < TURN; d++) {
+        if (i - d >= from && frames[i - d]) return i - d;
+        if (i + d <= to && frames[i + d]) return i + d;
+      }
+      return FRONT;
+    };
+
+    const draw = () => {
+      let i;
+      if (Math.abs(air - 1) < 0.025) i = nearest(Math.round(turn), 0, TURN - 1);
+      else {
+        let best = 0;
+        AIR.forEach((a, n) => { if (Math.abs(a - air) < Math.abs(AIR[best] - air)) best = n; });
+        i = nearest(TURN + best, TURN, TURN + AIR.length - 1);
+      }
+      const img = frames[i];
+      const lift = scrollY * 0.12;
+      const key = i + '|' + lift.toFixed(1);
+      if (!img || key === drawn) return;
+      drawn = key;
+      const w = box.lw, h = w * img.naturalHeight / img.naturalWidth;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, box.w, box.h);
+      ctx.drawImage(img, (box.w - w) / 2, (box.h - h) * box.y + lift, w, h);
+      ctx.globalCompositeOperation = 'source-atop';
+      ctx.font = font;
+      ctx.fillStyle = '#fff';
+      glyphs.forEach(([ch, x, y]) => ctx.fillText(ch, x, y));
+      sctx.globalCompositeOperation = 'source-over';
+      sctx.clearRect(0, 0, shade.width, shade.height);
+      // Only what is near the floor casts a shadow: all of the wide layout, the last letter of the tall one
+      const cut = img.naturalHeight > img.naturalWidth ? 0.68 : 0;
+      sctx.drawImage(img, 0, img.naturalHeight * cut, img.naturalWidth, img.naturalHeight * (1 - cut), 0, shade.height * 0.2, shade.width, shade.height * 0.6);
+      sctx.globalCompositeOperation = 'source-in';
+      sctx.fillRect(0, 0, shade.width, shade.height);
+    };
+
+    let last = 0;
+    const tick = (now) => {
+      if (!running) return;
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      const gone = clamp((scrollY / box.h - 0.2) / 0.5, 0, 1);
+      const deflate = pressed || gone > 0;
+      let aim = pointer === null ? Math.sin(now / 1900) * 0.6 : pointer;
+      if (deflate || Math.abs(air - 1) >= 0.025) aim = 0;
+      turn += (FRONT + aim * FRONT - turn) * (1 - Math.exp(-dt * (deflate ? 18 : 5)));
+      // Air only changes while the letters face front, where those frames were rendered
+      const goal = deflate && Math.abs(turn - FRONT) < 1 ? Math.min(pressed ? 0.62 : 1, 1 - gone * 0.6) : deflate ? air : 1;
+      speed += ((goal - air) * 90 - speed * 9) * dt;
+      air = clamp(air + speed * dt, AIR[0], 1.12);
+      draw();
+      requestAnimationFrame(tick);
+    };
+
+    const boot = async () => {
+      const mine = ++set;
+      const dir = phone.matches ? 'tall' : 'wide';
+      const next = [];
+      const get = (i) => load(dir, i).then((img) => { next[i] = img; });
+      await Promise.all([document.fonts.load('700 40px "Inter Tight"'), get(FRONT), ...AIR.map((_, n) => get(TURN + n))]);
+      if (mine !== set) return;
+      frames = next;
+      measure();
+      if (!live) {
+        // Skip the intro if the still image is already on screen or the page is scrolled
+        if (performance.now() > 2500 || scrollY > 80) air = 1;
+        live = true;
+        hero.classList.add('live');
+        new IntersectionObserver(([en]) => {
+          if (en.isIntersecting && !running) { running = true; last = performance.now(); requestAnimationFrame(tick); }
+          if (!en.isIntersecting) running = false;
+        }).observe(hero);
+      }
+      // Fill in the turn from the middle outwards
+      for (let d = 1; d <= FRONT && mine === set; d++) await Promise.all([get(FRONT - d), get(FRONT + d)]).catch(() => {});
+    };
+
+    const swap = () => boot().catch(() => {});
+    swap();
+    phone.addEventListener('change', swap);
+    addEventListener('resize', () => { if (live) measure(); });
+    hero.addEventListener('pointermove', (ev) => { if (ev.pointerType === 'mouse') pointer = clamp((ev.clientX / innerWidth - 0.5) * 2.2, -1, 1); });
+    hero.addEventListener('pointerleave', () => { pointer = null; });
+    hero.addEventListener('pointerdown', (ev) => { if (!ev.target.closest('a, button')) pressed = true; });
+    ['pointerup', 'pointercancel', 'blur'].forEach((t) => addEventListener(t, () => { pressed = false; }));
+  };
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (!reduceMotion && !saveData) startLetters();
 
   // Active nav link
   const links = $$('.nav nav a');
-  const sections = links.map((a) => $(a.getAttribute('href'))).filter(Boolean);
-  const spy = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (en.isIntersecting) {
-        links.forEach((a) => a.classList.toggle('active', scrollY > innerHeight * 0.5 && a.getAttribute('href') === '#' + en.target.id));
-      }
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  sections.forEach((s) => spy.observe(s));
-
-  // Fit the one-word name to the full width of the grid
-  const nameEl = $('.hero-name');
-  const fitName = () => {
-    if (!nameEl) return;
-    const chars = $$('.ch', nameEl);
-    if (!chars.length) return;
-    const box = nameEl.parentElement.getBoundingClientRect();
-    const right = box.right - parseFloat(getComputedStyle(nameEl.parentElement).paddingRight);
-    let size = 100;
-    for (let pass = 0; pass < 3; pass++) {
-      nameEl.style.fontSize = size + 'px';
-      const first = chars[0].getBoundingClientRect().left;
-      const last = chars[chars.length - 1].getBoundingClientRect().right;
-      size = Math.min(size * (right - first - 4) / Math.max(last - first, 1), 400);
-    }
-    nameEl.style.fontSize = size + 'px';
-  };
-  fitName();
-  addEventListener('resize', fitName);
-  if (document.fonts) document.fonts.ready.then(fitName);
-
-  // Reveal on scroll (staggered)
-  const reveal = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      const siblings = Array.from(en.target.parentElement.children).filter((c) => c.classList.contains('reveal'));
-      const idx = siblings.filter((c) => !c.classList.contains('in')).indexOf(en.target);
-      en.target.style.transitionDelay = Math.max(0, Math.min(idx, 5)) * 90 + 'ms';
-      en.target.classList.add('in');
-      if (en.target.classList.contains('panel')) setTimeout(() => en.target.classList.add('settled'), 3200);
-      reveal.unobserve(en.target);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  $$('.reveal').forEach((el) => reveal.observe(el));
-
-  // Scroll-linked motion, eased toward its target every frame for a soft, weighted feel
-  if (!reduceMotion) {
-    const root = document.documentElement;
-    const panels = $$('.panel');
-    const state = { name: 0, title: 0, spins: panels.map(() => 0) };
-    let running = false;
-    const targets = () => {
-      const y = scrollY;
-      const spins = panels.map((pn) => {
-        const r = pn.getBoundingClientRect();
-        const prog = (innerHeight - r.top) / (innerHeight + r.height);
-        return (Math.min(Math.max(prog, 0), 1) - 0.5) * 36;
-      });
-      return { name: Math.min(y, innerHeight) * 0.22, title: Math.min(y, innerHeight) * -0.08, spins };
-    };
-    const tick = () => {
-      const t = targets();
-      const k = 0.09;
-      state.name += (t.name - state.name) * k;
-      state.title += (t.title - state.title) * k;
-      let moving = Math.abs(t.name - state.name) > 0.05 || Math.abs(t.title - state.title) > 0.05;
-      panels.forEach((pn, i) => {
-        state.spins[i] += (t.spins[i] - state.spins[i]) * k;
-        if (Math.abs(t.spins[i] - state.spins[i]) > 0.01) moving = true;
-        pn.style.setProperty('--spin', state.spins[i].toFixed(2) + 'deg');
-      });
-      root.style.setProperty('--name-y', state.name.toFixed(2) + 'px');
-      root.style.setProperty('--title-y', state.title.toFixed(2) + 'px');
-      if (moving) requestAnimationFrame(tick); else running = false;
-    };
-    const kick = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
-    addEventListener('scroll', kick, { passive: true });
-    addEventListener('resize', kick);
-    kick();
-  }
-
-  // Typing role rotator
-  const roleEl = $('#role');
-  if (roleEl && data.roles.length > 1 && !reduceMotion) {
-    let i = 0;
-    const type = (text, n = 0) => {
-      roleEl.textContent = text.slice(0, n);
-      if (n < text.length) setTimeout(() => type(text, n + 1), 55);
-      else setTimeout(erase, 2200);
-    };
-    const erase = () => {
-      const t = roleEl.textContent;
-      if (t.length) { roleEl.textContent = t.slice(0, -1); setTimeout(erase, 28); }
-      else { i = (i + 1) % data.roles.length; type(data.roles[i]); }
-    };
-    setTimeout(erase, 2200);
-  }
+  const spy = new IntersectionObserver((entries) => entries.forEach((en) => {
+    const link = links.find((a) => a.getAttribute('href') === '#' + en.target.id);
+    link.classList.toggle('active', en.isIntersecting);
+  }), { rootMargin: '-45% 0px -54% 0px' });
+  links.forEach((a) => spy.observe($(a.getAttribute('href'))));
 
   // Count-up stats
   const counters = new IntersectionObserver((entries) => {
@@ -151,13 +203,12 @@
 
   // Project filters
   $$('.chip').forEach((chip) => chip.addEventListener('click', () => {
-    $$('.chip').forEach((c) => c.classList.toggle('active', c === chip));
-    const f = chip.dataset.filter;
-    $$('.card').forEach((card) => {
-      const show = f === 'all' || card.dataset.category === f;
-      card.classList.toggle('hide', !show);
-      if (show) { card.classList.remove('in'); requestAnimationFrame(() => card.classList.add('in')); }
+    $$('.chip').forEach((c) => {
+      c.classList.toggle('active', c === chip);
+      c.setAttribute('aria-pressed', c === chip);
     });
+    const f = chip.dataset.filter;
+    $$('.work').forEach((w) => { w.hidden = f !== 'all' && w.dataset.category !== f; });
   }));
 
   // Project modal
@@ -184,12 +235,7 @@
     modal.showModal();
     modal.scrollTop = 0;
   };
-  $$('.card').forEach((card) => {
-    card.addEventListener('click', () => open(+card.dataset.index));
-    card.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(+card.dataset.index); }
-    });
-  });
+  $$('[data-index]').forEach((el) => el.addEventListener('click', () => open(+el.dataset.index)));
   $('#m-close').addEventListener('click', () => modal.close());
   modal.addEventListener('click', (ev) => { if (ev.target === modal) modal.close(); });
 

@@ -1,4 +1,4 @@
-/* Monochrome studio: grey backdrop, oversized type, sculpted foil letters */
+/* Monochrome studio: grey backdrop, oversized type, inflated puffer letters */
 @font-face { font-family: "Inter Tight"; src: url("fonts/inter-tight-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Inter Tight"; src: url("fonts/inter-tight-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Inter Tight"; src: url("fonts/inter-tight-700.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
@@ -41,7 +41,7 @@ h1, h2, h3 { font-weight: 700; }
 .skip { position: fixed; left: 16px; top: -60px; z-index: 90; background: #fff; color: #111; padding: 10px 16px; }
 .skip:focus { top: 12px; }
 
-/* Nav: clear over the hero, solid after it */
+/* Nav: clear at the top, solid once the page scrolls */
 .nav { position: fixed; inset: 0 0 auto; z-index: 50; display: grid; grid-template-columns: 1fr auto; align-items: center; height: 64px; padding: 0 var(--pad); font-size: 14px; font-weight: 500; color: #111; transition: background .25s, color .25s; }
 .nav.solid { background: var(--bg); color: var(--ink); }
 .nav nav { display: flex; gap: 8px; margin-left: -12px; }
@@ -61,26 +61,26 @@ h1, h2, h3 { font-weight: 700; }
 .text-link:hover { text-decoration-thickness: 2px; }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
 
-/* Hero. The name is drawn twice: grey behind the foil letters, black where it crosses them. */
-.hero { --img: url("images/kzz-wide.webp"); --w: min(76vw, 138svh); --size: var(--w) auto; --at: calc(50% + var(--mx, 0px)) calc(45% + var(--my, 0px)); position: relative; height: 100svh; min-height: 560px; overflow: hidden; color: #111;
-  background: radial-gradient(90% 34% at 50% 100%, #c9c9c7 0, transparent 100%), radial-gradient(70% 80% at 50% 42%, #b9b9b8 0, transparent 100%), linear-gradient(#8f8f8e 0, #a3a3a2 76%, #8b8b8a 86%, #9b9b9a 100%); }
-.name { position: absolute; left: 0; right: 0; top: 47%; transform: translateY(-50%); text-align: center; font-weight: 700; font-size: 15.1vw; line-height: .8; letter-spacing: -.05em; text-transform: uppercase; white-space: nowrap; }
+/* Hero. The name is drawn twice: grey behind the puffer letters, white where it crosses them.
+   script.js swaps the still image for a canvas that inflates and turns the letters. */
+.hero { --img: url("images/kzz-wide.webp"); --w: min(92vw, 146svh); --size: var(--w) auto; --y: 45%; --at: 50% var(--y); --floor: 79%; position: relative; height: 100svh; min-height: 560px; overflow: hidden; color: #111; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  background: radial-gradient(60% 70% at 50% 38%, rgba(255, 255, 255, .34), transparent), linear-gradient(#a9a9a7 0, #b8b8b6 68%, #a6a6a4 80%, #bdbdbb 100%); }
+.name { position: absolute; left: 0; right: 0; top: 46%; transform: translateY(-50%); text-align: center; font-weight: 700; font-size: 15.1vw; line-height: .8; letter-spacing: -.05em; text-transform: uppercase; white-space: nowrap; }
 .name-back { color: #4b4b4b; }
-.object, .name-mask { position: absolute; inset: 0; pointer-events: none; }
+.name-front { color: #fff; }
+.object, .name-mask, .stage { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .object { background: var(--img) var(--at) / var(--size) no-repeat; }
-.object::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: 13%; width: var(--w); height: 9%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(0, 0, 0, .5), transparent); }
 .name-mask { -webkit-mask: var(--img) var(--at) / var(--size) no-repeat; mask: var(--img) var(--at) / var(--size) no-repeat; }
-.name-front { color: #0b0b0c; }
-.hero-foot { position: absolute; left: var(--pad); right: var(--pad); bottom: var(--pad); display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; font-size: 15px; font-weight: 500; line-height: 1.35; }
-.hero-intro .cta { margin-top: 16px; }
-.hero-feature { display: flex; align-items: flex-end; gap: 14px; text-align: right; max-width: 380px; }
-.hero-feature img { width: 148px; height: auto; filter: grayscale(1); transition: filter .4s; }
-.hero-feature:hover img { filter: none; }
+.stage-shadow { position: absolute; left: 50%; top: var(--floor); width: var(--w); height: 11%; transform: translate(-50%, -50%); filter: blur(12px); opacity: .62; pointer-events: none; }
+.hero.live .object, .hero.live .name-mask { display: none; }
+.hero-foot { position: absolute; left: var(--pad); right: var(--pad); bottom: var(--pad); display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.hero-role { font-size: clamp(17px, 1.7vw, 26px); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
+.hero .btn { background: #111; color: #fff; }
+.hero .btn:hover { background: #fff; color: #111; }
 
-.motion .name-back, .motion .name-front { animation: name-in 1.3s var(--ease) both; }
-.motion .object, .motion .name-mask { animation: obj-in 1.5s var(--ease) both; }
-@keyframes name-in { from { letter-spacing: .02em; opacity: 0; } }
-@keyframes obj-in { from { opacity: 0; transform: translateY(6%); } }
+/* The still only shows if the animated letters are slow to load */
+.motion .object, .motion .name-mask { animation: obj-in .8s 2.5s var(--ease) both; }
+@keyframes obj-in { from { opacity: 0; } }
 
 /* Sections */
 .section { padding: var(--gap) var(--pad) 0; }
@@ -186,11 +186,13 @@ dialog::backdrop { background: rgba(0, 0, 0, .78); }
 @media (max-width: 760px) {
   .nav { grid-template-columns: 1fr; }
   .nav nav { display: none; }
-  .hero { --img: url("images/kzz-tall.webp"); --w: 60vw; --size: auto 68svh; --at: calc(50% + var(--mx, 0px)) calc(36% + var(--my, 0px)); }
+  .hero { --img: url("images/kzz-tall.webp"); --w: min(96vw, 37svh); --y: 34%; --floor: 81%; }
   .name { top: 44%; font-size: 26.5vw; line-height: .86; }
   .name span { display: block; }
-  .object::before { bottom: 15%; height: 5%; }
-  .hero-feature { display: none; }
+  .stage-shadow { height: 6%; }
+  .hero-role { font-size: clamp(15px, 4.5vw, 18px); }
+  .hero-foot { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .hero-foot .cta { flex-direction: row-reverse; }
   /* Flat, swipeable strip instead of the curved wall */
   .wall { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--pad); scroll-padding: var(--pad); perspective: none; scrollbar-width: none; }
   .wall-item { flex: 0 0 74vw; scroll-snap-align: start; }

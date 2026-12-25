@@ -107,7 +107,6 @@ def build():
     )
     words = " ".join(f"<span>{e(w)}</span>" for w in d["summary"].split())
     name = big_name(d["displayName"])
-    feature_i, feature = next((i, p) for i, p in enumerate(d["projects"]) if p.get("image"))
     data_js = json.dumps({"projects": d["projects"], "categories": cats}, ensure_ascii=False).replace("</", "<\\/")
 
     page = f"""<!DOCTYPE html>
@@ -119,10 +118,8 @@ def build():
 <meta name="description" content="{e(d["name"])}, {e(d["role"])}. Portfolio, projects, resume and CV.">
 <meta property="og:title" content="{e(d["displayName"])} | Portfolio &amp; Resume">
 <meta property="og:description" content="{e(d["role"])}. Projects in AI, data and full-stack web development.">
-<meta name="theme-color" content="#a3a3a2">
+<meta name="theme-color" content="#b4b4b2">
 <link rel="preload" href="fonts/inter-tight-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="images/kzz-wide.webp" as="image" media="(min-width: 761px)">
-<link rel="preload" href="images/kzz-tall.webp" as="image" media="(max-width: 760px)">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
 </head>
@@ -143,18 +140,14 @@ def build():
     <h1 class="name name-back" aria-label="{e(d["displayName"])}">{name}</h1>
     <div class="object" aria-hidden="true"></div>
     <div class="name-mask" aria-hidden="true"><p class="name name-front">{name}</p></div>
+    <canvas class="stage-shadow" aria-hidden="true"></canvas>
+    <canvas class="stage" aria-hidden="true"></canvas>
     <div class="hero-foot">
-      <div class="hero-intro">
-        <p>{e(d["role"])}<br>Based in {e(d["location"])}, open to opportunities</p>
-        <div class="cta">
-          <a class="btn" href="#projects">View projects</a>
-          <a class="text-link" href="cv.pdf" download>Download CV</a>
-        </div>
+      <p class="hero-role">{e(d["role"])}<br>Based in {e(d["location"])}, open to opportunities</p>
+      <div class="cta">
+        <a class="text-link" href="cv.pdf" download>Download CV</a>
+        <a class="btn" href="#projects">View projects</a>
       </div>
-      <button class="hero-feature" type="button" data-index="{feature_i}" aria-label="Open details for {e(feature["title"])}">
-        <span>Featured<br>{e(feature["title"])}</span>
-        <img src="{e(feature["image"])}" alt="" width="1060" height="596">
-      </button>
     </div>
   </section>
 
